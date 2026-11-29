@@ -7,12 +7,11 @@ image: "image.jpg"
 toc: true
 toc-depth: 3
 execute:
-  echo: true
+  echo: false
   warning: false
   message: false
 format:
   html:
-    code-fold: false
     fig-width: 8
     fig-height: 5
     fig-align: center
@@ -104,7 +103,7 @@ Before looking at R output, there are just **three connected ideas** you need to
 | 75% (`0.75`) | `3.00` | `+1.10` | Likely ("3 to 1 odds") |
 | 90% (`0.90`) | `9.00` | `+2.20` | Very likely ("9 to 1 odds") |
 
-> **Practical Takeaway for Business Students:**  
+> **Practical Takeaway**  
 > R reports coefficients in **log-odds** (hard to read directly). One simple function—`exp()`—converts log-odds into **Odds Ratios**, and `predict(..., type = "response")` converts them into **Probabilities (0%–100%)**.
 
 ---
