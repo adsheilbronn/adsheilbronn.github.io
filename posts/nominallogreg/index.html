@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.554">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Haseeb Mahmud">
+<meta name="dcterms.date" content="2026-10-05">
+
+<title>Applied Data Science - Multinomial Logistic Regression Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Applied Data Science</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/adsheilbronn"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://ilias.hs-heilbronn.de/ilias.php?baseClass=ilrepositorygui&amp;ref_id=1078855"> <i class="bi bi-mortarboard" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Multinomial Logistic Regression Analysis</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">Multinomial Logistic Regression Analysis</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Haseeb Mahmud </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">October 5, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-does-multinomial-logistic-regression-work" id="toc-how-does-multinomial-logistic-regression-work" class="nav-link active" data-scroll-target="#how-does-multinomial-logistic-regression-work">1. How Does Multinomial Logistic Regression Work?</a></li>
+  <li><a href="#dataset-description-employee-health-insurance-choices" id="toc-dataset-description-employee-health-insurance-choices" class="nav-link" data-scroll-target="#dataset-description-employee-health-insurance-choices">2. Dataset Description: Employee Health Insurance Choices</a></li>
+  <li><a href="#variable-inspection-exploratory-data-analysis" id="toc-variable-inspection-exploratory-data-analysis" class="nav-link" data-scroll-target="#variable-inspection-exploratory-data-analysis">3. Variable Inspection &amp; Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#structure-sample-rows-and-missing-value-check" id="toc-structure-sample-rows-and-missing-value-check" class="nav-link" data-scroll-target="#structure-sample-rows-and-missing-value-check">3.1 Structure, Sample Rows, and Missing-Value Check</a></li>
+  <li><a href="#summary-statistics-of-all-variables" id="toc-summary-statistics-of-all-variables" class="nav-link" data-scroll-target="#summary-statistics-of-all-variables">3.2 Summary Statistics of All Variables</a></li>
+  <li><a href="#how-predictors-differ-across-plan-a-plan-b-and-plan-c" id="toc-how-predictors-differ-across-plan-a-plan-b-and-plan-c" class="nav-link" data-scroll-target="#how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.3 How Predictors Differ Across Plan A, Plan B, and Plan C</a></li>
+  <li><a href="#key-insights-before-running-the-model" id="toc-key-insights-before-running-the-model" class="nav-link" data-scroll-target="#key-insights-before-running-the-model">Key Insights Before Running the Model</a></li>
+  </ul></li>
+  <li><a href="#model-fit-overall-predictor-tests" id="toc-model-fit-overall-predictor-tests" class="nav-link" data-scroll-target="#model-fit-overall-predictor-tests">4. Model Fit &amp; Overall Predictor Tests</a>
+  <ul class="collapse">
+  <li><a href="#overall-model-fit-statistics" id="toc-overall-model-fit-statistics" class="nav-link" data-scroll-target="#overall-model-fit-statistics">4.1 Overall Model Fit Statistics</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-these-model-fit-numbers" id="toc-how-to-read-these-model-fit-numbers" class="nav-link" data-scroll-target="#how-to-read-these-model-fit-numbers">How to Read These Model Fit Numbers</a></li>
+  </ul></li>
+  <li><a href="#omnibus-likelihood-ratio-tests-which-variables-matter-overall" id="toc-omnibus-likelihood-ratio-tests-which-variables-matter-overall" class="nav-link" data-scroll-target="#omnibus-likelihood-ratio-tests-which-variables-matter-overall">4.2 Omnibus Likelihood Ratio Tests (Which Variables Matter Overall?)</a>
+  <ul class="collapse">
+  <li><a href="#interpreting-the-omnibus-table-in-easy-english" id="toc-interpreting-the-omnibus-table-in-easy-english" class="nav-link" data-scroll-target="#interpreting-the-omnibus-table-in-easy-english">Interpreting the Omnibus Table in Easy English</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#detailed-interpretation-of-model-coefficients-p-values-odds-ratios" id="toc-detailed-interpretation-of-model-coefficients-p-values-odds-ratios" class="nav-link" data-scroll-target="#detailed-interpretation-of-model-coefficients-p-values-odds-ratios">5. Detailed Interpretation of Model Coefficients, <span class="math inline">\(p\)</span>-Values &amp; Odds Ratios</a>
+  <ul class="collapse">
+  <li><a href="#raw-coefficients-log-odds-standard-errors-and-p-values" id="toc-raw-coefficients-log-odds-standard-errors-and-p-values" class="nav-link" data-scroll-target="#raw-coefficients-log-odds-standard-errors-and-p-values">5.1 Raw Coefficients (Log-Odds), Standard Errors, and <span class="math inline">\(p\)</span>-Values</a>
+  <ul class="collapse">
+  <li><a href="#how-to-read-this-output-structure" id="toc-how-to-read-this-output-structure" class="nav-link" data-scroll-target="#how-to-read-this-output-structure">How to Read This Output Structure</a></li>
+  </ul></li>
+  <li><a href="#converting-to-odds-ratios-what-business-leaders-actually-use" id="toc-converting-to-odds-ratios-what-business-leaders-actually-use" class="nav-link" data-scroll-target="#converting-to-odds-ratios-what-business-leaders-actually-use">5.2 Converting to Odds Ratios (What Business Leaders Actually Use)</a>
+  <ul class="collapse">
+  <li><a href="#plain-english-interpretation-of-every-odds-ratio" id="toc-plain-english-interpretation-of-every-odds-ratio" class="nav-link" data-scroll-target="#plain-english-interpretation-of-every-odds-ratio">Plain-English Interpretation of Every Odds Ratio</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#predicted-probabilities-turning-odds-into-business-decisions" id="toc-predicted-probabilities-turning-odds-into-business-decisions" class="nav-link" data-scroll-target="#predicted-probabilities-turning-odds-into-business-decisions">6. Predicted Probabilities: Turning Odds Into Business Decisions</a>
+  <ul class="collapse">
+  <li><a href="#how-hr-can-use-these-predictions" id="toc-how-hr-can-use-these-predictions" class="nav-link" data-scroll-target="#how-hr-can-use-these-predictions">How HR Can Use These Predictions</a></li>
+  </ul></li>
+  <li><a href="#evaluating-model-accuracy-the-33-confusion-matrix" id="toc-evaluating-model-accuracy-the-33-confusion-matrix" class="nav-link" data-scroll-target="#evaluating-model-accuracy-the-33-confusion-matrix">7. Evaluating Model Accuracy: The 3×3 Confusion Matrix</a>
+  <ul class="collapse">
+  <li><a href="#interpreting-the-confusion-matrix" id="toc-interpreting-the-confusion-matrix" class="nav-link" data-scroll-target="#interpreting-the-confusion-matrix">Interpreting the Confusion Matrix</a></li>
+  </ul></li>
+  <li><a href="#quick-reference-binary-vs.-multinomial-logistic-regression" id="toc-quick-reference-binary-vs.-multinomial-logistic-regression" class="nav-link" data-scroll-target="#quick-reference-binary-vs.-multinomial-logistic-regression">8. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</a></li>
+  <li><a href="#practice-datasets" id="toc-practice-datasets" class="nav-link" data-scroll-target="#practice-datasets">Practice datasets</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<p>In <a href="https://adsheilbronn.github.io/posts/logregression/">Binary Logistic Regression</a>, we predicted outcomes with <strong>two choices</strong> (such as <em>Survived vs.&nbsp;Did Not Survive</em>, <em>Buy vs.&nbsp;Don’t Buy</em>, or <em>Churn vs.&nbsp;Stay</em>).</p>
+<p>But in real business decisions, customers and employees often choose from <strong>three or more unordered categories</strong>:</p>
+<ul>
+<li>Which <strong>health insurance plan</strong> does an employee select: <strong>Plan A</strong>, <strong>Plan B</strong>, or <strong>Plan C</strong>?</li>
+<li>Which <strong>subscription tier</strong> does a user pick: <strong>Free</strong>, <strong>Standard</strong>, or <strong>Premium</strong>?</li>
+<li>Which <strong>commute option</strong> does a traveler choose: <strong>Car</strong>, <strong>Train</strong>, <strong>Bus</strong>, or <strong>Bike</strong>?</li>
+<li>Which <strong>checkout method</strong> does a shopper use: <strong>Credit Card</strong>, <strong>PayPal</strong>, or <strong>Buy Now, Pay Later</strong>?</li>
+</ul>
+<p>When the outcome has <strong>3 or more nominal (unordered) categories</strong>, we use <strong>Multinomial Logistic Regression</strong> (also called <em>Nominal Logistic Regression</em>).</p>
+<p>In this tutorial, you will learn the plain-English intuition behind multinomial logistic regression (without heavy math), inspect a real business dataset (<strong>Employee Health Insurance Plan Choice</strong>), and read every part of the statistical output step by step.</p>
+<hr>
+<section id="how-does-multinomial-logistic-regression-work" class="level1">
+<h1>1. How Does Multinomial Logistic Regression Work?</h1>
+<p>Suppose employees can choose between three health plans: <strong>Plan A</strong>, <strong>Plan B</strong>, and <strong>Plan C</strong>. Notice that these plans are <em>categories</em>, not a strict numeric ranking.</p>
+<p>Instead of inventing a brand-new formula, multinomial logistic regression uses a clever trick:</p>
+<ol type="1">
+<li><strong>Pick one category as the Reference (Baseline) Category.</strong><br>
+Here, we set <strong>Plan A</strong> as our baseline.</li>
+<li><strong>Run <span class="math inline">\(K - 1\)</span> comparisons against that baseline simultaneously.</strong><br>
+Since there are <span class="math inline">\(K = 3\)</span> plans, the model estimates <strong>2 comparisons</strong> side by side:
+<ul>
+<li><strong>Equation 1:</strong> Choosing <strong>Plan B</strong> instead of <strong>Plan A</strong></li>
+<li><strong>Equation 2:</strong> Choosing <strong>Plan C</strong> instead of <strong>Plan A</strong></li>
+</ul></li>
+<li><strong>Convert scores into probabilities that always sum to 100%.</strong><br>
+For any employee, the model outputs three probabilities—for example, <code>15.5%</code> for Plan A, <code>71.7%</code> for Plan B, and <code>12.8%</code> for Plan C—that always add up to <strong>100%</strong>.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Key Rule to Remember:</strong><br>
+Every coefficient and Odds Ratio in a multinomial model compares <strong>one target category against the reference category</strong> (e.g., <em>Plan B vs.&nbsp;Plan A</em>), never in isolation!</p>
+</blockquote>
+<hr>
+</section>
+<section id="dataset-description-employee-health-insurance-choices" class="level1">
+<h1>2. Dataset Description: Employee Health Insurance Choices</h1>
+<p>For this tutorial, we use the open-source <strong><code>health_insurance.csv</code></strong> dataset from Keith McNulty’s <a href="https://peopleanalytics-regression-book.org/multinomial-logistic-regression-for-nominal-category-outcomes.html"><em>Handbook of Regression Modeling in People Analytics</em></a>.</p>
+<p>The dataset tracks <strong>1,453 company employees</strong> and their choice among three company-sponsored health insurance products (<code>A</code>, <code>B</code>, or <code>C</code>), along with <strong>5 employee characteristics</strong>:</p>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description &amp; Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>product</code></strong></td>
+<td style="text-align: left;"><strong>Target (Outcome)</strong></td>
+<td style="text-align: left;">Nominal (<code>A</code>, <code>B</code>, <code>C</code>)</td>
+<td style="text-align: left;">The health insurance plan chosen by the employee (<code>A</code>, <code>B</code>, or <code>C</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>age</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Employee’s age in years (<code>21</code> to <code>67</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>gender</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Employee’s gender (<code>Female</code>, <code>Male</code>, or <code>Non-binary</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>household</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Count)</td>
+<td style="text-align: left;">Number of people living in the employee’s household (<code>0</code> to <code>7</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>position_level</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Ordinal)</td>
+<td style="text-align: left;">Job seniority level in the company, from <code>1</code> (entry-level) to <code>5</code> (senior executive).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>absent</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Count)</td>
+<td style="text-align: left;">Number of days the employee was absent from work during the previous year (<code>0</code> to <code>31</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Business Question:</strong> <em>What drives employees to choose Plan A, Plan B, or Plan C—and can HR predict which plan a new hire is most likely to prefer?</em></p>
+<hr>
+</section>
+<section id="variable-inspection-exploratory-data-analysis" class="level1">
+<h1>3. Variable Inspection &amp; Exploratory Data Analysis</h1>
+<p>Before building any regression model, a good analyst always <strong>inspects every variable</strong> for data types, missing values, category sizes, and obvious patterns.</p>
+<section id="structure-sample-rows-and-missing-value-check" class="level3">
+<h3 class="anchored" data-anchor-id="structure-sample-rows-and-missing-value-check">3.1 Structure, Sample Rows, and Missing-Value Check</h3>
+<pre class="text"><code>Dimensions: 1,453 rows x 6 columns
+
+First 10 observations:
+   product age household position_level gender absent
+1        C  57         2              2   Male     10
+2        A  21         7              2   Male      7
+3        C  66         7              2   Male      1
+4        A  36         4              2 Female      6
+5        A  23         0              2   Male     11
+6        A  31         5              1   Male     14
+7        A  37         3              3   Male     12
+8        B  37         0              3 Female     25
+9        C  55         3              3 Female      3
+10       B  66         2              4 Female     18
+
+Missing values per column:
+       product            age      household position_level         gender         absent 
+             0              0              0              0              0              0 </code></pre>
+<p><strong>Inspection Takeaway:</strong> All <code>1,453</code> records are complete—there are <strong>zero missing values</strong> in any column, so we do not need to drop rows or impute missing data.</p>
+</section>
+<section id="summary-statistics-of-all-variables" class="level3">
+<h3 class="anchored" data-anchor-id="summary-statistics-of-all-variables">3.2 Summary Statistics of All Variables</h3>
+<pre class="text"><code> product      age          household     position_level        gender   
+ A:495   Min.   :21.00   Min.   :0.000   Min.   :1.0    Female    :889  
+ B:459   1st Qu.:30.00   1st Qu.:2.000   1st Qu.:2.0    Male      :559  
+ C:499   Median :37.00   Median :3.000   Median :3.0    Non-binary:  5  
+         Mean   :40.92   Mean   :3.257   Mean   :2.9                    
+         3rd Qu.:53.00   3rd Qu.:5.000   3rd Qu.:4.0                    
+         Max.   :67.00   Max.   :7.000   Max.   :5.0                    
+     absent     
+ Min.   : 0.00  
+ 1st Qu.: 8.00  
+ Median :15.00  
+ Mean   :14.47  
+ 3rd Qu.:21.00  
+ Max.   :31.00  </code></pre>
+<p><strong>What to Watch Out For in This Inspection:</strong> 1. <strong>Balanced Outcome (<code>product</code>):</strong> Plan A (<code>495</code>, <code>34.1%</code>), Plan B (<code>459</code>, <code>31.6%</code>), and Plan C (<code>499</code>, <code>34.3%</code>) are almost evenly split. No single category dominates, which is ideal for modeling. 2. <strong>Tiny Category Alert (<code>gender</code>):</strong> While there are <code>889</code> Female (<code>61.2%</code>) and <code>559</code> Male (<code>38.5%</code>) employees, there are <strong>only <code>5</code> Non-binary employees (<code>0.3%</code>)</strong>. Whenever a category has only a handful of observations, regression estimates for that specific category will be very uncertain (huge standard errors and non-significant <span class="math inline">\(p\)</span>-values). Spot-checking this early prevents misreading the regression output later! 3. <strong>Predictor Ranges:</strong> Employee <code>age</code> spans <code>21</code> to <code>67</code> (average <code>40.9</code>), <code>household</code> ranges from <code>0</code> to <code>7</code> (average <code>3.3</code>), <code>position_level</code> spans <code>1</code> to <code>5</code> (average <code>2.9</code>), and <code>absent</code> ranges from <code>0</code> to <code>31</code> days (average <code>14.5</code>).</p>
+</section>
+<section id="how-predictors-differ-across-plan-a-plan-b-and-plan-c" class="level3">
+<h3 class="anchored" data-anchor-id="how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.3 How Predictors Differ Across Plan A, Plan B, and Plan C</h3>
+<pre class="text"><code>Plan Choice (%) by Gender:
+                A    B    C
+  Female     27.4 45.4 27.1
+  Male       44.5  9.5 46.0
+  Non-binary 40.0 40.0 20.0
+
+Average Values by Chosen Plan:
+  product   age household position_level absent
+1       A 28.91      3.64           2.90  14.45
+2       B 44.86      1.46           2.84  14.39
+3       C 49.20      4.53           2.96  14.55
+
+Median Values by Chosen Plan:
+  product age household position_level absent
+1       A  29         4              3     15
+2       B  45         1              3     15
+3       C  50         5              3     15</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="eda_insurance.png" class="img-fluid figure-img"></p>
+<figcaption>Exploratory variable inspection for the health insurance dataset</figcaption>
+</figure>
+</div>
+</section>
+<section id="key-insights-before-running-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="key-insights-before-running-the-model">Key Insights Before Running the Model</h3>
+<ul>
+<li><strong>Age separates Plan A from Plans B &amp; C:</strong> Plan A members are much younger (average age <code>28.9</code> years), whereas Plan B (<code>44.9</code>) and Plan C (<code>49.2</code>) attract older employees.</li>
+<li><strong>Gender strongly separates Plan B:</strong> Almost half of female employees (<code>45.4%</code>) chose Plan B, compared to <strong>only <code>9.5%</code> of male employees</strong>!</li>
+<li><strong>Household size separates Plan B from Plan C:</strong> Plan B members live in small households (median <code>1</code> person—likely single or without dependents), while Plan C members live in large households (median <code>5</code> people—likely families).</li>
+<li><strong>Absence days (<code>absent</code>) look flat:</strong> The mean (<code>14.4</code> to <code>14.6</code> days) and median (<code>15</code> days) are practically identical across all three plans. This hints <em>before we even run the regression</em> that <code>absent</code> probably has no real impact on plan choice!</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="model-fit-overall-predictor-tests" class="level1">
+<h1>4. Model Fit &amp; Overall Predictor Tests</h1>
+<p>We fit a multinomial logistic regression predicting <code>product</code> (<code>A</code>, <code>B</code>, <code>C</code>, with <strong><code>Plan A</code></strong> as the reference category) using all five predictors: <code>age</code>, <code>gender</code>, <code>household</code>, <code>position_level</code>, and <code>absent</code>.</p>
+<section id="overall-model-fit-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="overall-model-fit-statistics">4.1 Overall Model Fit Statistics</h2>
+<pre class="text"><code>Null Deviance     : 3190.55
+Residual Deviance : 1489.36
+AIC               : 1517.36
+McFadden's R2     : 0.5332</code></pre>
+<section id="how-to-read-these-model-fit-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-read-these-model-fit-numbers">How to Read These Model Fit Numbers</h3>
+<ul>
+<li><strong>Null Deviance (<code>3190.55</code>) vs.&nbsp;Residual Deviance (<code>1489.36</code>):</strong><br>
+Think of <em>Deviance</em> as “how much unexplained confusion” exists in the data. With no predictors (<code>Null Deviance</code>), total error is <code>3190.55</code>. After adding our five employee predictors (<code>Residual Deviance</code>), error plunges to <code>1489.36</code>—a massive drop of over <code>1,701</code> points!</li>
+<li><strong>McFadden’s Pseudo-<span class="math inline">\(R^2\)</span> (<code>0.5332</code>):</strong><br>
+Computed as <span class="math inline">\(1 - \frac{1489.36}{3190.55} = 0.5332\)</span>. In logistic regression, a McFadden’s <span class="math inline">\(R^2\)</span> between <code>0.20</code> and <code>0.40</code> is already considered a very strong fit—so <strong><code>0.533</code> (53.3% reduction in deviance)</strong> means these employee demographics explain plan choices remarkably well!</li>
+<li><strong>AIC (<code>1517.36</code>):</strong><br>
+Used to compare different versions of a model (e.g., with or without a questionable variable). <strong>Lower AIC is better.</strong></li>
+</ul>
+</section>
+</section>
+<section id="omnibus-likelihood-ratio-tests-which-variables-matter-overall" class="level2">
+<h2 class="anchored" data-anchor-id="omnibus-likelihood-ratio-tests-which-variables-matter-overall">4.2 Omnibus Likelihood Ratio Tests (Which Variables Matter Overall?)</h2>
+<p>Before diving into individual comparisons (<code>B vs. A</code> and <code>C vs. A</code>), statistical software like <strong>jamovi</strong> or <strong>R</strong> provides an <strong>Omnibus Likelihood Ratio Test</strong> checking whether each variable significantly improves predictions across <em>all</em> three plans overall:</p>
+<pre class="text"><code>Omnibus Likelihood Ratio Tests (Dropping Each Predictor One at a Time):
+
+       Predictor  ChiSq df p_value AIC_without
+1            age 934.35  2 0.00000     2447.72
+2         gender 179.38  4 0.00000     1688.75
+3      household 596.61  2 0.00000     2109.98
+4 position_level  22.74  2 0.00001     1536.11
+5         absent   0.88  2 0.64404     1514.25
+
+Full model AIC: 1517.36 | Model without absent AIC: 1514.25</code></pre>
+<section id="interpreting-the-omnibus-table-in-easy-english" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-the-omnibus-table-in-easy-english">Interpreting the Omnibus Table in Easy English</h3>
+<ul>
+<li><strong><code>age</code> (<code>ChiSq = 934.35</code>, <code>p &lt; 0.0001</code>):</strong> By far the #1 most important driver of plan choice. Removing <code>age</code> would cause AIC to skyrocket from <code>1517.36</code> to <code>2447.72</code>.</li>
+<li><strong><code>household</code> (<code>ChiSq = 596.61</code>, <code>p &lt; 0.0001</code>):</strong> The #2 strongest driver.</li>
+<li><strong><code>gender</code> (<code>ChiSq = 179.38</code>, <code>p &lt; 0.0001</code>):</strong> The #3 strongest driver (<code>df = 4</code> because <code>gender</code> has 3 categories <span class="math inline">\(\times\)</span> 2 outcome equations).</li>
+<li><strong><code>position_level</code> (<code>ChiSq = 22.74</code>, <code>p = 0.00001</code>):</strong> Statistically significant (<span class="math inline">\(p &lt; 0.05\)</span>), though its impact is noticeably smaller than age, household size, or gender.</li>
+<li><strong><code>absent</code> (<code>ChiSq = 0.88</code>, <code>p = 0.644</code>):</strong> <strong>Not statistically significant</strong> (<span class="math inline">\(p &gt; 0.05\)</span>). Confirming what we saw during variable inspection, absence days do not help explain which insurance plan an employee picks. Notice that removing <code>absent</code> actually <strong>improves (lowers) AIC</strong> from <code>1517.36</code> to <code>1514.25</code>!</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="detailed-interpretation-of-model-coefficients-p-values-odds-ratios" class="level1">
+<h1>5. Detailed Interpretation of Model Coefficients, <span class="math inline">\(p\)</span>-Values &amp; Odds Ratios</h1>
+<p>Now let’s examine the two equations inside the model (<code>Plan B vs. Plan A</code> and <code>Plan C vs. Plan A</code>). Remember that for <code>gender</code>, <strong>Female</strong> is the hidden reference group.</p>
+<section id="raw-coefficients-log-odds-standard-errors-and-p-values" class="level2">
+<h2 class="anchored" data-anchor-id="raw-coefficients-log-odds-standard-errors-and-p-values">5.1 Raw Coefficients (Log-Odds), Standard Errors, and <span class="math inline">\(p\)</span>-Values</h2>
+<pre class="text"><code>Coefficients (Log-Odds relative to Plan A):
+  (Intercept)     age genderMale genderNon-binary household position_level  absent
+B    -4.60005 0.24363   -2.38252          0.25274  -0.96768       -0.41528 0.01167
+C   -10.22487 0.26978    0.09673         -1.27019   0.20436       -0.21356 0.00326
+
+Std. Errors:
+  (Intercept)     age genderMale genderNon-binary household position_level  absent
+B     0.51050 0.01543    0.23242          1.22620   0.06943        0.08917 0.01298
+C     0.61971 0.01567    0.19542          2.03613   0.04960        0.08226 0.01242
+
+z-values:
+  (Intercept)    age genderMale genderNon-binary household position_level absent
+B      -9.011 15.789    -10.251            0.206   -13.937         -4.657  0.899
+C     -16.499 17.218      0.495           -0.624     4.120         -2.596  0.262
+
+p-values:
+  (Intercept) age genderMale genderNon-binary household position_level  absent
+B           0   0    0.00000          0.83670   0.00000        0.00000 0.36867
+C           0   0    0.62063          0.53274   0.00004        0.00943 0.79301</code></pre>
+<section id="how-to-read-this-output-structure" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-read-this-output-structure">How to Read This Output Structure</h3>
+<ul>
+<li><strong>Two Rows = Two Equations:</strong><br>
+Row <code>B</code> predicts the log-odds of choosing <strong>Plan B instead of Plan A</strong>.<br>
+Row <code>C</code> predicts the log-odds of choosing <strong>Plan C instead of Plan A</strong>.</li>
+<li><strong>Sign (<code>+</code> vs.&nbsp;<code>-</code>):</strong><br>
+A <strong>positive (<code>+</code>)</strong> coefficient means higher values increase the likelihood of that plan <em>relative to Plan A</em>. A <strong>negative (<code>-</code>)</strong> coefficient means lower likelihood <em>relative to Plan A</em>.
+<ul>
+<li>Look at <code>household</code>: it is <strong>negative (<code>-0.968</code>)</strong> for Plan B vs.&nbsp;A, yet <strong>positive (<code>+0.204</code>)</strong> for Plan C vs.&nbsp;A! That single sign flip tells a clear business story: bigger households move <em>away</em> from Plan B and <em>toward</em> Plan C.</li>
+</ul></li>
+<li><strong>Why <code>genderNon-binary</code> Has Huge Standard Errors (<code>1.23</code> and <code>2.04</code>):</strong><br>
+Remember from our variable inspection that only <strong>5 out of 1,453 employees</strong> identified as Non-binary. Because the sample size for that group is tiny, the standard errors are huge and the <span class="math inline">\(p\)</span>-values (<code>0.837</code> and <code>0.533</code>) are nowhere near significant—we cannot draw conclusions about Non-binary employees from 5 people.</li>
+<li><strong><code>z</code>-values and <code>p</code>-values:</strong><br>
+Notice <code>genderMale</code> is highly significant for <strong>Plan B vs.&nbsp;A</strong> (<code>z = -10.25</code>, <code>p &lt; 0.0001</code>), but <strong>not significant</strong> for <strong>Plan C vs.&nbsp;A</strong> (<code>z = 0.50</code>, <code>p = 0.621</code>). That means men strongly avoid Plan B compared to women, while men and women choose between Plan C and Plan A at similar rates!</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="converting-to-odds-ratios-what-business-leaders-actually-use" class="level2">
+<h2 class="anchored" data-anchor-id="converting-to-odds-ratios-what-business-leaders-actually-use">5.2 Converting to Odds Ratios (What Business Leaders Actually Use)</h2>
+<p>Raw log-odds like <code>-2.3825</code> or <code>+0.2436</code> are hard to explain in a meeting. Exponentiating each coefficient (<span class="math inline">\(\exp(\beta)\)</span>) gives the <strong>Odds Ratio (Relative Risk Ratio)</strong> along with its <strong>95% Confidence Interval</strong>:</p>
+<pre class="text"><code>Odds Ratios (relative to Plan A):
+  (Intercept)     age genderMale genderNon-binary household position_level  absent
+B     0.01005 1.27588    0.09232          1.28755   0.37996        0.66016 1.01174
+C     0.00004 1.30967    1.10156          0.28078   1.22673        0.80771 1.00326
+
+95% Confidence Intervals for Odds Ratios:
+  Predictor             Plan B vs. Plan A (95% CI)     Plan C vs. Plan A (95% CI)
+  age                   1.276 (1.238 - 1.315)          1.310 (1.270 - 1.351)
+  genderMale            0.092 (0.059 - 0.146)          1.102 (0.751 - 1.616)
+  genderNon-binary      1.288 (0.116 - 14.24)          0.281 (0.005 - 15.19)
+  household             0.380 (0.332 - 0.435)          1.227 (1.113 - 1.352)
+  position_level        0.660 (0.554 - 0.786)          0.808 (0.687 - 0.949)
+  absent                1.012 (0.986 - 1.038)          1.003 (0.979 - 1.028)</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="odds_ratios_multinom.png" class="img-fluid figure-img"></p>
+<figcaption>Odds ratios and 95% confidence intervals for Plan B and Plan C relative to Plan A</figcaption>
+</figure>
+</div>
+<section id="plain-english-interpretation-of-every-odds-ratio" class="level3">
+<h3 class="anchored" data-anchor-id="plain-english-interpretation-of-every-odds-ratio">Plain-English Interpretation of Every Odds Ratio</h3>
+<p>Remember the benchmark <strong><code>OR = 1.0</code></strong>: - <strong><code>OR &gt; 1</code></strong> means <strong>higher odds</strong> of choosing that plan over Plan A. - <strong><code>OR &lt; 1</code></strong> means <strong>lower odds</strong> of choosing that plan over Plan A (percentage drop <span class="math inline">\(= (1 - \text{OR}) \times 100\%\)</span>). - If the <strong>95% Confidence Interval includes <code>1.0</code></strong> (shown in gray on the chart), the predictor is <strong>not statistically significant</strong> for that comparison.</p>
+<p>Let’s read each variable in simple business language:</p>
+<ol type="1">
+<li><p><strong><code>age</code> (<code>B vs. A: OR = 1.28</code>, <code>C vs. A: OR = 1.31</code>):</strong><br>
+Holding all other factors constant, <strong>every additional year of age</strong> increases the odds of choosing <strong>Plan B over Plan A by 27.6%</strong> (<code>1.276 - 1</code>) and choosing <strong>Plan C over Plan A by 31.0%</strong> (<code>1.310 - 1</code>). Over a 10-year age gap, older employees are dramatically more likely to leave Plan A for Plan B or Plan C.</p></li>
+<li><p><strong><code>genderMale</code> vs.&nbsp;<code>Female</code> (<code>B vs. A: OR = 0.092</code>, <code>C vs. A: OR = 1.10</code>):</strong></p>
+<ul>
+<li><strong>Plan B vs.&nbsp;Plan A (<code>OR = 0.092</code>, <span class="math inline">\(p &lt; 0.0001\)</span>):</strong> Holding age, household size, and job level constant, male employees have <strong>90.8% lower odds</strong> (<code>1 - 0.092 = 0.908</code>) of choosing Plan B over Plan A compared to female employees. (Flipped around, females have roughly <code>1 / 0.092 ≈ 10.8</code> times the odds of choosing Plan B over Plan A compared to males!)</li>
+<li><strong>Plan C vs.&nbsp;Plan A (<code>OR = 1.102</code>, <span class="math inline">\(p = 0.621\)</span>):</strong> The 95% CI (<code>0.751 – 1.616</code>) crosses <code>1.0</code>, so there is <strong>no statistically significant difference</strong> between men and women when choosing between Plan C and Plan A.</li>
+</ul></li>
+<li><p><strong><code>household</code> (<code>B vs. A: OR = 0.380</code>, <code>C vs. A: OR = 1.227</code>):</strong></p>
+<ul>
+<li><strong>Plan B vs.&nbsp;Plan A (<code>OR = 0.380</code>, <span class="math inline">\(p &lt; 0.0001\)</span>):</strong> Each additional person in the household <strong>reduces the odds</strong> of choosing Plan B over Plan A by <strong>62.0%</strong> (<code>1 - 0.380 = 0.620</code>).</li>
+<li><strong>Plan C vs.&nbsp;Plan A (<code>OR = 1.227</code>, <span class="math inline">\(p = 0.00004\)</span>):</strong> Each additional person in the household <strong>increases the odds</strong> of choosing Plan C over Plan A by <strong>22.7%</strong>.<br>
+<em>Business story:</em> Plan B is tailored to single individuals, whereas Plan C is the clear family plan!</li>
+</ul></li>
+<li><p><strong><code>position_level</code> (<code>B vs. A: OR = 0.660</code>, <code>C vs. A: OR = 0.808</code>):</strong><br>
+Holding age, gender, and household size constant, each 1-step rise in seniority lowers the odds of picking Plan B over Plan A by <strong>34.0%</strong> (<code>1 - 0.660</code>) and Plan C over Plan A by <strong>19.2%</strong> (<code>1 - 0.808</code>). Senior employees appear slightly more likely to favor Plan A once age and family size are held constant.</p></li>
+<li><p><strong><code>absent</code> (<code>B vs. A: OR = 1.012</code>, <code>C vs. A: OR = 1.003</code>):</strong><br>
+Both Odds Ratios sit right on <code>1.0</code> and both 95% confidence intervals include <code>1.0</code>. Absence days do <strong>not</strong> influence insurance plan choice.</p></li>
+</ol>
+<hr>
+</section>
+</section>
+</section>
+<section id="predicted-probabilities-turning-odds-into-business-decisions" class="level1">
+<h1>6. Predicted Probabilities: Turning Odds Into Business Decisions</h1>
+<p>For HR and benefits managers, <strong>predicted probabilities</strong> are much easier to act on than Odds Ratios. Look at what the model predicts for four realistic employee profiles, and how choice shifts across age for small vs.&nbsp;large households:</p>
+<pre class="text"><code>                                        Profile Prob_A Prob_B Prob_C
+1   Young Single Female (Age 24, HH 1, Level 1)  0.513  0.475  0.012
+2     Mid-Career Female (Age 38, HH 2, Level 3)  0.155  0.717  0.128
+3 Senior Male w/ Family (Age 48, HH 4, Level 4)  0.056  0.026  0.918
+4     Young Male Single (Age 26, HH 1, Level 2)  0.887  0.081  0.032</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="predicted_probs_age.png" class="img-fluid figure-img"></p>
+<figcaption>Predicted insurance plan probabilities across age for household size 1 vs household size 5</figcaption>
+</figure>
+</div>
+<section id="how-hr-can-use-these-predictions" class="level3">
+<h3 class="anchored" data-anchor-id="how-hr-can-use-these-predictions">How HR Can Use These Predictions</h3>
+<ul>
+<li><strong>Notice every row adds to <code>1.000</code> (100%):</strong><br>
+For the <strong>Senior Male with a Family</strong> (<code>Age 48, Household 4, Level 4</code>), the model predicts <code>5.6%</code> Plan A + <code>2.6%</code> Plan B + <code>91.8%</code> Plan C = <code>100%</code>. HR can confidently recommend <strong>Plan C</strong> in onboarding materials for similar employees.</li>
+<li><strong>Look at the gender contrast among young singles:</strong><br>
+Compare Profile 1 (<strong>Young Single Female, Age 24</strong>: <code>51.3%</code> Plan A, <code>47.5%</code> Plan B) with Profile 4 (<strong>Young Male Single, Age 26</strong>: <code>88.7%</code> Plan A, only <code>8.1%</code> Plan B).</li>
+<li><strong>Look at the crossover curves in the chart:</strong>
+<ul>
+<li>When <strong>Household = 1</strong>, Plan A dominates in the 20s, and <strong>Plan B</strong> quickly takes over around age 30 and stays dominant through age 65.</li>
+<li>When <strong>Household = 5</strong>, Plan B barely registers at any age—instead, <strong>Plan C</strong> overtakes Plan A in the mid-to-late 30s and climbs past <strong>90%</strong>!</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="evaluating-model-accuracy-the-33-confusion-matrix" class="level1">
+<h1>7. Evaluating Model Accuracy: The 3×3 Confusion Matrix</h1>
+<p>How often does our model correctly guess which plan each of the <code>1,453</code> employees actually picked? If we assign each employee to whichever plan has the <strong>highest predicted probability</strong>, we get a <strong>3×3 Confusion Matrix</strong>:</p>
+<pre class="text"><code>         Actual
+Predicted   A   B   C
+        A 405  70  66
+        B  60 349  64
+        C  30  40 369
+
+Overall Accuracy: 77.3 %</code></pre>
+<section id="interpreting-the-confusion-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-the-confusion-matrix">Interpreting the Confusion Matrix</h3>
+<ul>
+<li><strong>Diagonal cells (<code>405 + 349 + 369 = 1,123</code>):</strong> These are the employees whose actual plan choice was <strong>correctly predicted</strong> by the model:
+<ul>
+<li>Plan A recall: <code>405 / 495 = 81.8%</code> correctly classified</li>
+<li>Plan B recall: <code>349 / 459 = 76.0%</code> correctly classified</li>
+<li>Plan C recall: <code>369 / 499 = 73.9%</code> correctly classified</li>
+</ul></li>
+<li><strong>Overall Accuracy (<code>77.3%</code>):</strong><br>
+With 3 almost equal categories, random guessing (or always picking the largest group, Plan C) would only be right <strong><code>34.3%</code></strong> of the time. Our model achieves <strong><code>77.3%</code> accuracy</strong>—more than double the baseline guess!</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="quick-reference-binary-vs.-multinomial-logistic-regression" class="level1">
+<h1>8. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</h1>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Binary Logistic Regression</th>
+<th style="text-align: left;">Multinomial Logistic Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Outcome Variable (<span class="math inline">\(Y\)</span>)</strong></td>
+<td style="text-align: left;">Exactly <strong>2</strong> categories (Yes / No)</td>
+<td style="text-align: left;"><strong>3 or more</strong> unordered categories (e.g., Plan A / B / C)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Number of Equations</strong></td>
+<td style="text-align: left;"><code>1</code> equation (<code>Yes</code> vs.&nbsp;<code>No</code>)</td>
+<td style="text-align: left;"><code>K - 1</code> equations (each category vs.&nbsp;Reference category)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>How Effects Are Reported</strong></td>
+<td style="text-align: left;">Odds Ratio (<code>OR</code>) vs.&nbsp;<code>No</code></td>
+<td style="text-align: left;">Relative Odds Ratio (<code>OR</code>) vs.&nbsp;chosen <strong>Reference Category</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Predicted Output</strong></td>
+<td style="text-align: left;">Probability of <code>Yes</code> (0%–100%)</td>
+<td style="text-align: left;">Probability for <strong>every</strong> category (all sum to 100%)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Overall Variable Check</strong></td>
+<td style="text-align: left;">Single <span class="math inline">\(p\)</span>-value per predictor</td>
+<td style="text-align: left;"><strong>Omnibus Likelihood Ratio Test</strong> across all categories + per-equation <span class="math inline">\(p\)</span>-values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Goodness of Fit</strong></td>
+<td style="text-align: left;">Deviance, AIC, McFadden’s <span class="math inline">\(R^2\)</span></td>
+<td style="text-align: left;">Deviance, AIC, McFadden’s <span class="math inline">\(R^2\)</span>, and <span class="math inline">\(K \times K\)</span> Confusion Matrix</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="practice-datasets" class="level1">
+<h1>Practice datasets</h1>
+<p>Multinomial logistic regression targets <strong>nominal categorical outcomes with 3 or more unordered categories</strong> (e.g., plan choice, brand preference, or transport mode).</p>
+<ul>
+<li><strong>Employee Health Insurance Choice (<code>health_insurance.csv</code>):</strong> Predicts employee choice among three company health plans (<code>A</code>, <code>B</code>, <code>C</code>) using age, gender, household size, job level, and absence days.</li>
+<li><strong>Travel Mode Choice (<code>TravelMode</code> / <code>ModeCanada</code>):</strong> Models traveler choice among <em>Air</em>, <em>Train</em>, <em>Bus</em>, and <em>Car</em> based on income, party size, travel cost, and waiting time.</li>
+<li><strong>High School Program Choice (<code>hsbdemo</code>):</strong> Classic benchmark predicting whether students enroll in <em>Academic</em>, <em>General</em>, or <em>Vocational</em> tracks from socio-economic status and test scores.</li>
+<li><strong>Customer Segment / Brand Choice:</strong> Predicts which product tier (<em>Budget</em>, <em>Mid-Range</em>, <em>Premium</em>) or retail channel (<em>In-Store</em>, <em>Web</em>, <em>Mobile App</em>) a customer prefers based on demographics and purchase behavior.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/adsheilbronn\.github\.io\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

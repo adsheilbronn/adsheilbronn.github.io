@@ -200,10 +200,7 @@ window.Quarto = {
   <li><a href="#a.-the-coefficients-table-column-by-column" id="toc-a.-the-coefficients-table-column-by-column" class="nav-link" data-scroll-target="#a.-the-coefficients-table-column-by-column">A. The <code>Coefficients</code> Table (Column by Column)</a></li>
   </ul></li>
   <li><a href="#how-to-read-every-odds-ratio" id="toc-how-to-read-every-odds-ratio" class="nav-link" data-scroll-target="#how-to-read-every-odds-ratio">7.2 How to Read Every Odds Ratio</a></li>
-  <li><a href="#model-fit-deviance-pseudo-r2-and-aic" id="toc-model-fit-deviance-pseudo-r2-and-aic" class="nav-link" data-scroll-target="#model-fit-deviance-pseudo-r2-and-aic">7.3 Model Fit: Deviance, Pseudo-<span class="math inline">\(R^2\)</span>, and AIC</a>
-  <ul class="collapse">
-  <li><a href="#interpreting-the-model-comparison-output" id="toc-interpreting-the-model-comparison-output" class="nav-link" data-scroll-target="#interpreting-the-model-comparison-output">Interpreting the Model Comparison Output</a></li>
-  </ul></li>
+  <li><a href="#model-fit-deviance-pseudo-r2-and-aic" id="toc-model-fit-deviance-pseudo-r2-and-aic" class="nav-link" data-scroll-target="#model-fit-deviance-pseudo-r2-and-aic">7.3 Model Fit: Deviance, Pseudo-<span class="math inline">\(R^2\)</span>, and AIC</a></li>
   </ul></li>
   <li><a href="#evaluating-model-accuracy-the-confusion-matrix" id="toc-evaluating-model-accuracy-the-confusion-matrix" class="nav-link" data-scroll-target="#evaluating-model-accuracy-the-confusion-matrix">8. Evaluating Model Accuracy: The Confusion Matrix</a>
   <ul class="collapse">
@@ -229,7 +226,7 @@ window.Quarto = {
 <li>Did a passenger on the Titanic <strong>survive</strong> or <strong>not survive</strong>?</li>
 </ul>
 <p>When our outcome variable has only two possible categories (coded as <code>1</code> for “Yes” and <code>0</code> for “No”), standard <strong>linear regression</strong> is the wrong tool. Instead, we use <strong>Binary Logistic Regression</strong>.</p>
-<p>In this tutorial, you will learn how binary logistic regression works without heavy mathematics, how to prepare and explore the complete <strong>Titanic</strong> passenger dataset (<code>titanic.csv</code>), and—most importantly—how to read and interpret every part of R’s logistic regression output.</p>
+<p>In this tutorial, you will learn how binary logistic regression works, how to prepare and explore the complete <strong>Titanic</strong> passenger dataset (<code>titanic.csv</code>), and—most importantly—how to read and interpret every part of Jamovi’s logistic regression output.</p>
 <hr>
 <section id="why-not-use-linear-regression" class="level1">
 <h1>1. Why Not Use Linear Regression?</h1>
@@ -440,9 +437,9 @@ Logistic regression reports coefficients in <strong>log-odds</strong> (hard to r
 <section id="what-do-these-exploratory-numbers-tell-us" class="level3">
 <h3 class="anchored" data-anchor-id="what-do-these-exploratory-numbers-tell-us">What Do These Exploratory Numbers Tell Us?</h3>
 <ul>
-<li><strong>Sex:</strong> <strong>74.2%</strong> of female passengers survived compared to only <strong>18.9%</strong> of male passengers—reflecting the <em>“women and children first”</em> evacuation protocol.</li>
-<li><strong>Passenger Class (<code>Pclass</code>):</strong> <strong>63.0%</strong> of 1st-class passengers survived, dropping to <strong>47.3%</strong> in 2nd class and just <strong>24.2%</strong> in 3rd class.</li>
-<li><strong>Age:</strong> Survivors were slightly younger on average (mean <code>28.29</code> years vs.&nbsp;<code>30.03</code> years for non-survivors), with young children having a noticeably higher survival rate.</li>
+<li><strong>Sex:</strong> <strong>74%</strong> of female passengers survived compared to only <strong>19%</strong> of male passengers—reflecting the <em>“women and children first”</em> evacuation protocol.</li>
+<li><strong>Passenger Class (<code>Pclass</code>):</strong> <strong>63.0%</strong> of 1st-class passengers survived, dropping to <strong>47%</strong> in 2nd class and just <strong>24.2%</strong> in 3rd class.</li>
+<li><strong>Age:</strong> Survivors were slightly younger on average (mean <code>28.34</code> years vs.&nbsp;<code>30.63</code> years for non-survivors), with young children having a noticeably higher survival rate.</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -486,14 +483,14 @@ Logistic regression reports coefficients in <strong>log-odds</strong> (hard to r
 <section id="interpreting-the-simple-model-output" class="level3">
 <h3 class="anchored" data-anchor-id="interpreting-the-simple-model-output">Interpreting the Simple Model Output</h3>
 <ol type="1">
-<li><p><strong><code>(Intercept) = -1.46</code> (<code>p &lt; 2e-16</code>):</strong><br>
-This is the predicted <strong>log-odds</strong> of survival for the reference group (<strong>Males</strong>). Because <code>-1.4571</code> is negative, a male’s probability of survival is well below 50%. Converting to odds: <code>exp(-1.4571) = 0.233</code>, which corresponds to <code>0.233 / (1 + 0.233) = 18.9%</code> survival—matching our cross-table above.</p></li>
-<li><p><strong><code>SexFemale = +2.51</code> (<code>p &lt; 2e-16</code>):</strong><br>
-Being female increases the log-odds of survival by <strong>+2.5137</strong> compared to being male.<br>
-Converting to an <strong>Odds Ratio</strong>: <code>exp(2.5137) = 12.351</code>. This means <strong>females had about 12.35 times the odds of surviving compared to males</strong>.</p></li>
-<li><p><strong>Deviance &amp; AIC:</strong></p>
+<li><p><strong><code>(Intercept) = -1.46</code> (<code>p &lt; 0.001</code>)</strong><br>
+This is the predicted <strong>log-odds</strong> of survival for the reference group (<strong>Males</strong>). Because <code>-1.46</code> is negative, a male’s probability of survival is well below 50%. Converting to odds: <code>exp(-1.46) ≈ 0.23</code> (<code>0.233</code> unrounded), which corresponds to <code>0.23 / (1 + 0.23) = 19%</code> survival—matching our cross-table above.</p></li>
+<li><p><strong><code>SexFemale = +2.51</code> (<code>p &lt; 0.001</code>)</strong><br>
+Being female increases the log-odds of survival by <strong>+2.51</strong> compared to being male.<br>
+Converting to an <strong>Odds Ratio</strong>: <code>exp(2.51) = 12.3</code>. This means <strong>females had about 12.3 times the odds of surviving compared to males</strong>.</p></li>
+<li><p><strong>Deviance &amp; AIC</strong></p>
 <ul>
-<li><code>Null deviance = 964.51</code> (how much unexplained variation exists if we guess using only the overall average).</li>
+<li><code>Simple deviance = 917.8</code> (how much unexplained variation exists if we guess using only the overall average).</li>
 <li><code>AIC = 921.8</code>: A benchmark score we will compare against our fuller model next.</li>
 </ul></li>
 </ol>
@@ -551,12 +548,12 @@ Converting to an <strong>Odds Ratio</strong>: <code>exp(2.5137) = 12.351</code>.
 <ol type="1">
 <li><p><strong><code>(Intercept) = +1.25</code> (<code>SE = 0.36</code>, <code>z = 3.48</code>, <code>p = 0.001</code>)</strong><br>
 This is the predicted log-odds of survival when <code>Sex = Male</code>, <code>Pclass = 1st</code>, and <code>Age = 0</code> (a newborn male infant in 1st class). Because <code>Age = 0</code> is an extreme value, we mainly use the intercept as the starting anchor when calculating predictions for realistic ages.</p></li>
-<li><p><strong><code>SexFemale = +2.52</code> (<code>SE = 0.21</code>, <code>z = 3.48</code>, <code>p &lt; 0.001</code>)</strong><br>
+<li><p><strong><code>SexFemale = +2.52</code> (<code>SE = 0.21</code>, <code>z = 12.16</code>, <code>p &lt; 0.001</code>)</strong><br>
 Holding <code>Pclass</code> and <code>Age</code> constant, being <strong>Female</strong> increases the log-odds of survival by <strong>+2.52</strong> compared to being Male. With <code>p &lt; 0.001</code>, sex is the strongest predictor of survival.</p></li>
 <li><p><strong><code>Pclass2nd = -1.31</code> (<code>SE = 0.28</code>, <code>z = -4.71</code>, <code>p &lt; 0.001</code>)</strong><br>
 Holding <code>Sex</code> and <code>Age</code> constant, <strong>2nd-class</strong> passengers have <strong>1.31 lower</strong> log-odds of survival than <strong>1st-class</strong> passengers (<code>p &lt; 0.001</code>).</p></li>
 <li><p><strong><code>Pclass3rd = -2.58</code> (<code>SE = 0.28</code>, <code>z = -9.17</code>, <code>p &lt; 0.001</code>)</strong><br>
-Holding <code>Sex</code> and <code>Age</code> constant, <strong>3rd-class</strong> passengers have <strong>2.52 lower</strong> log-odds of survival than <strong>1st-class</strong> passengers (<code>p &lt; 0.001</code>).</p></li>
+Holding <code>Sex</code> and <code>Age</code> constant, <strong>3rd-class</strong> passengers have <strong>2.58 lower</strong> log-odds of survival than <strong>1st-class</strong> passengers (<code>p &lt; 0.001</code>).</p></li>
 <li><p><strong><code>Age = -0.04</code> (<code>SE = 0.01</code>, <code>z = -4.83</code>, <code>p &lt; .001</code>)</strong><br>
 Holding <code>Sex</code> and <code>Pclass</code> constant, each <strong>additional year of age</strong> lowers the log-odds of survival by <strong>0.04</strong> (<code>p &lt; 0.001</code>). In other words, younger passengers had a clear survival advantage over older passengers in the same class and sex.</p></li>
 </ol>
@@ -573,14 +570,14 @@ Holding <code>Sex</code> and <code>Pclass</code> constant, each <strong>addition
 </ul>
 <p>Let’s interpret every row:</p>
 <ul>
-<li><p><strong><code>SexFemale</code> (<code>OR = 12.46</code>):</strong><br>
+<li><p><strong><code>SexFemale</code> (<code>OR = 12.46</code>)</strong><br>
 Holding passenger class and age constant, <strong>females had 12.46 times higher odds of surviving than males</strong>.</p></li>
-<li><p><strong><code>Pclass2nd</code> (<code>OR = 0.27</code>):</strong><br>
+<li><p><strong><code>Pclass2nd</code> (<code>OR = 0.27</code>)</strong><br>
 Holding sex and age constant, 2nd-class passengers had <code>0.27</code> times the odds of 1st-class passengers.</p></li>
-<li><p><strong><code>Pclass3rd</code> (<code>OR = 0.08</code>):</strong><br>
+<li><p><strong><code>Pclass3rd</code> (<code>OR = 0.08</code>)</strong><br>
 Holding sex and age constant, 3rd-class passengers had <strong>92% lower odds of survival</strong> (<code>1 - 0.08 = 0.92</code>) compared to 1st class. Put another way, a 1st-class passenger had roughly <code>1 / 0.08 ≈ 12.5</code> times the odds of surviving compared to a 3rd-class passenger of the same sex and age!</p></li>
-<li><p><strong><code>Age</code> (<code>OR = 0.96</code>):</strong><br>
-Because <code>Age</code> is a continuous numerical variable, <code>OR = 0.96</code> applies to <strong>every 1-year increase in age</strong>: holding sex and class constant, each additional year of age reduces the odds of survival by <strong>4%</strong> (<code>1 - 0.96 = 0.04</code>). Over 10 years, the odds multiply by <span class="math inline">\(0.96^{10} \approx 0.66\)</span> (about <strong>34.5% lower odds</strong>).</p></li>
+<li><p><strong><code>Age</code> (<code>OR = 0.96</code>)</strong><br>
+Because <code>Age</code> is a continuous numerical variable, <code>OR = 0.96</code> applies to <strong>every 1-year increase in age</strong>: holding sex and class constant, each additional year of age reduces the odds of survival by <strong>4%</strong> (<code>1 - 0.96 = 0.04</code>).</p></li>
 </ul>
 <hr>
 </section>
@@ -588,57 +585,43 @@ Because <code>Age</code> is a continuous numerical variable, <code>OR = 0.96</co
 <h2 class="anchored" data-anchor-id="model-fit-deviance-pseudo-r2-and-aic">7.3 Model Fit: Deviance, Pseudo-<span class="math inline">\(R^2\)</span>, and AIC</h2>
 <p>In linear regression, we check <span class="math inline">\(R^2\)</span> to see how well the model fits. Logistic regression does not have an exact <span class="math inline">\(R^2\)</span>, so R reports <strong>Deviance</strong> and <strong>AIC</strong> instead:</p>
 <ol type="1">
-<li><p><strong>Deviance (<code>647.28</code> vs.&nbsp;<code>917.8</code>):</strong><br>
+<li><p><strong>Deviance (<code>647.28</code> vs.&nbsp;<code>917.8</code>)</strong><br>
 Measures how much unexplained variation exists in the <code>simple</code> vs.&nbsp;<code>full</code> model.</p></li>
-<li><p><strong>McFadden’s Pseudo-<span class="math inline">\(R^2\)</span>:</strong><br>
+<li><p><strong>McFadden’s Pseudo-<span class="math inline">\(R^2\)</span></strong><br>
 Just like <span class="math inline">\(R^2\)</span>, we can compute the percentage reduction in deviance: <span class="math display">\[\text{Pseudo-}R^2 = 1 - \frac{\text{Residual Deviance}}{\text{Null Deviance}}\]</span></p></li>
-<li><p><strong>AIC (<code>657.28</code> vs.&nbsp;<code>921.80</code>):</strong><br>
+<li><p><strong>AIC (<code>657.28</code> vs.&nbsp;<code>921.80</code>)</strong><br>
 <strong>Akaike Information Criterion (AIC)</strong> lets us compare competing models while penalizing unnecessary complexity. <strong>Lower AIC is better.</strong></p></li>
+<li><p><strong>McFadden’s Pseudo-<span class="math inline">\(R^2 = 0.33\)</span> (33%)</strong><br>
+Unlike linear regression <span class="math inline">\(R^2\)</span>, logistic regression Pseudo-<span class="math inline">\(R^2\)</span> values tend to be smaller. In applied business and social science research, a McFadden’s Pseudo-<span class="math inline">\(R^2\)</span> between <strong>0.20 and 0.40</strong> indicates an <strong>excellent model fit</strong>.</p></li>
+<li><p><strong>AIC dropped from <code>921.80</code> to <code>657.28</code> vs.&nbsp;</strong><br>
+A decrease of points confirms that <code>Pclass</code> and <code>Age</code> add substantial predictive power beyond <code>Sex</code> alone.</p></li>
 </ol>
-<p>Here is the model-fit and model-comparison output (<code>Pseudo-R2</code>, <code>AIC()</code>, and <code>anova(..., test = "Chisq")</code>):</p>
-<pre class="text"><code>McFadden's Pseudo-R2: 0.3212 
-
-             df      AIC
-model_simple  2 921.8039
-model_full    5 815.5270
-
-Analysis of Deviance Table
-
-Model 1: Survived ~ Sex
-Model 2: Survived ~ Sex + Pclass + Age
-  Resid. Df Resid. Dev Df Deviance  Pr(&gt;Chi)    
-1       889     917.80                          
-2       886     805.53  3   112.28 &lt; 2.2e-16 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
-<section id="interpreting-the-model-comparison-output" class="level3">
-<h3 class="anchored" data-anchor-id="interpreting-the-model-comparison-output">Interpreting the Model Comparison Output</h3>
-<ul>
-<li><strong>McFadden’s Pseudo-<span class="math inline">\(R^2 = 0.33\)</span> (33%):</strong><br>
-Unlike linear regression <span class="math inline">\(R^2\)</span>, logistic regression Pseudo-<span class="math inline">\(R^2\)</span> values tend to be smaller. In applied business and social science research, a McFadden’s Pseudo-<span class="math inline">\(R^2\)</span> between <strong>0.20 and 0.40</strong> indicates an <strong>excellent model fit</strong>.</li>
-<li><strong>AIC dropped from <code>657.28</code> vs.&nbsp;<code>921.80</code>:</strong><br>
-A decrease of points confirms that <code>Pclass</code> and <code>Age</code> add substantial predictive power beyond <code>Sex</code> alone.</li>
-</ul>
 <hr>
-</section>
 </section>
 </section>
 <section id="evaluating-model-accuracy-the-confusion-matrix" class="level1">
 <h1>8. Evaluating Model Accuracy: The Confusion Matrix</h1>
 <p>Finally, how well does our model classify all 891 passengers into <strong>Survived (<code>Yes</code>)</strong> vs.&nbsp;<strong>Did Not Survive (<code>No</code>)</strong>?</p>
-<p>To turn predicted probabilities into binary <code>Yes</code>/<code>No</code> predictions, we pick a <strong>decision threshold (cutoff)</strong>—typically <strong><code>0.50</code> (50%)</strong>: - If predicted probability <span class="math inline">\(\ge 0.50\)</span>, predict <strong><code>Yes</code></strong> (Survived). - If predicted probability <span class="math inline">\(&lt; 0.50\)</span>, predict <strong><code>No</code></strong> (Did Not Survive).</p>
-<pre class="text"><code>         Actual
-Predicted  No Yes
-      No  472 100
-      Yes  77 242
-
-Accuracy   : 80.1 %
-Sensitivity: 70.8 %
-Specificity: 86 %</code></pre>
+<p>To turn predicted probabilities into binary <code>Yes</code>/<code>No</code> predictions, we pick a <strong>decision threshold (cutoff)</strong>—typically <strong><code>0.50</code> (50%)</strong>:</p>
+<ul>
+<li>If predicted probability <span class="math inline">\(\ge 0.50\)</span>, predict <strong><code>Yes</code></strong> (Survived).</li>
+<li>If predicted probability <span class="math inline">\(&lt; 0.50\)</span>, predict <strong><code>No</code></strong> (Did Not Survive).</li>
+</ul>
 <section id="interpreting-the-confusion-matrix-metrics" class="level3">
 <h3 class="anchored" data-anchor-id="interpreting-the-confusion-matrix-metrics">Interpreting the Confusion Matrix &amp; Metrics</h3>
-<p>Let’s read each cell of the table: - <strong>True Negatives (<code>356</code>):</strong> Passengers who did not survive, and the model correctly predicted <code>No</code>. - <strong>True Positives (<code>207</code>):</strong> Passengers who survived, and the model correctly predicted <code>Yes</code>. - <strong>False Positives (<code>68</code>):</strong> Passengers who did not survive, but the model wrongly predicted <code>Yes</code>. - <strong>False Negatives (<code>83</code>):</strong> Passengers who survived, but the model wrongly predicted <code>No</code>.</p>
-<p>And what do the three metrics tell us? - <strong>Overall Accuracy (<code>79%</code>):</strong> The model correctly classifies <strong>4 out of 5 passengers</strong> using just three simple variables (<code>Sex</code>, <code>Pclass</code>, <code>Age</code>). - <strong>Specificity (<code>84.0%</code>):</strong> Among passengers who did not survive, the model correctly identified <strong>84.0%</strong> of them. - <strong>Sensitivity (<code>72%</code>):</strong> Among passengers who actually survived, the model caught <strong>72%</strong> of them using the <code>0.50</code> cutoff.</p>
+<p>Let’s read each cell of the table:</p>
+<ul>
+<li><p><strong>True Negatives (<code>356</code>):</strong> Passengers who did not survive, and the model correctly predicted <code>No</code>.</p></li>
+<li><p><strong>True Positives (<code>207</code>):</strong> Passengers who survived, and the model correctly predicted <code>Yes</code>.</p></li>
+<li><p><strong>False Positives (<code>68</code>):</strong> Passengers who did not survive, but the model wrongly predicted <code>Yes</code>.</p></li>
+<li><p><strong>False Negatives (<code>83</code>):</strong> Passengers who survived, but the model wrongly predicted <code>No</code>.</p></li>
+</ul>
+<p>And what do the three metrics tell us?</p>
+<ul>
+<li><p><strong>Overall Accuracy (<code>79%</code>):</strong> The model correctly classifies <strong>4 out of 5 passengers</strong> using just three simple variables (<code>Sex</code>, <code>Pclass</code>, <code>Age</code>).</p></li>
+<li><p><strong>Specificity (<code>84.0%</code>):</strong> Among passengers who did not survive, the model correctly identified <strong>84.0%</strong> of them.</p></li>
+<li><p><strong>Sensitivity (<code>72%</code>):</strong> Among passengers who actually survived, the model caught <strong>72%</strong> of them using the <code>0.50</code> cutoff.</p></li>
+</ul>
 <hr>
 </section>
 </section>
