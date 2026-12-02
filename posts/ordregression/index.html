@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.554">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Haseeb Mahmud">
+<meta name="dcterms.date" content="2026-09-30">
+
+<title>Applied Data Science - Ordinal Logistic Regression Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Applied Data Science</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/adsheilbronn"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://ilias.hs-heilbronn.de/ilias.php?baseClass=ilrepositorygui&amp;ref_id=1078855"> <i class="bi bi-mortarboard" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Ordinal Logistic Regression Analysis</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">Statistics</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Haseeb Mahmud </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">September 30, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-plain-english-idea-hurdles-thresholds-proportional-odds" id="toc-the-plain-english-idea-hurdles-thresholds-proportional-odds" class="nav-link active" data-scroll-target="#the-plain-english-idea-hurdles-thresholds-proportional-odds">1. The Plain-English Idea: Hurdles (Thresholds) &amp; Proportional Odds</a></li>
+  <li><a href="#dataset-description-sales-manager-performance-managers.csv" id="toc-dataset-description-sales-manager-performance-managers.csv" class="nav-link" data-scroll-target="#dataset-description-sales-manager-performance-managers.csv">2. Dataset Description: Sales Manager Performance (<code>managers.csv</code>)</a></li>
+  <li><a href="#variable-inspection-exploratory-data-analysis" id="toc-variable-inspection-exploratory-data-analysis" class="nav-link" data-scroll-target="#variable-inspection-exploratory-data-analysis">3. Variable Inspection &amp; Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#structure-sample-rows-and-missing-values" id="toc-structure-sample-rows-and-missing-values" class="nav-link" data-scroll-target="#structure-sample-rows-and-missing-values">3.1 Structure, Sample Rows, and Missing Values</a></li>
+  <li><a href="#distributions-summary-statistics" id="toc-distributions-summary-statistics" class="nav-link" data-scroll-target="#distributions-summary-statistics">3.2 Distributions &amp; Summary Statistics</a></li>
+  <li><a href="#comparing-predictors-across-performance-tiers" id="toc-comparing-predictors-across-performance-tiers" class="nav-link" data-scroll-target="#comparing-predictors-across-performance-tiers">3.3 Comparing Predictors Across Performance Tiers</a></li>
+  <li><a href="#key-patterns-before-running-the-model" id="toc-key-patterns-before-running-the-model" class="nav-link" data-scroll-target="#key-patterns-before-running-the-model">Key Patterns Before Running the Model</a></li>
+  </ul></li>
+  <li><a href="#model-selection-full-model-vs.-simplified-model" id="toc-model-selection-full-model-vs.-simplified-model" class="nav-link" data-scroll-target="#model-selection-full-model-vs.-simplified-model">4. Model Selection: Full Model vs.&nbsp;Simplified Model</a></li>
+  <li><a href="#detailed-interpretation-of-the-final-ordinal-model-output" id="toc-detailed-interpretation-of-the-final-ordinal-model-output" class="nav-link" data-scroll-target="#detailed-interpretation-of-the-final-ordinal-model-output">5. Detailed Interpretation of the Final Ordinal Model Output</a>
+  <ul class="collapse">
+  <li><a href="#reading-every-column-in-easy-english" id="toc-reading-every-column-in-easy-english" class="nav-link" data-scroll-target="#reading-every-column-in-easy-english">5.1 Reading Every Column in Easy English</a></li>
+  <li><a href="#plain-english-interpretation-of-each-business-driver" id="toc-plain-english-interpretation-of-each-business-driver" class="nav-link" data-scroll-target="#plain-english-interpretation-of-each-business-driver">5.2 Plain-English Interpretation of Each Business Driver</a></li>
+  <li><a href="#model-fit-checking-the-proportional-odds-assumption" id="toc-model-fit-checking-the-proportional-odds-assumption" class="nav-link" data-scroll-target="#model-fit-checking-the-proportional-odds-assumption">5.3 Model Fit &amp; Checking the Proportional Odds Assumption</a></li>
+  </ul></li>
+  <li><a href="#predicted-probabilities-classification-accuracy" id="toc-predicted-probabilities-classification-accuracy" class="nav-link" data-scroll-target="#predicted-probabilities-classification-accuracy">6. Predicted Probabilities &amp; Classification Accuracy</a>
+  <ul class="collapse">
+  <li><a href="#how-hr-uses-these-probabilities" id="toc-how-hr-uses-these-probabilities" class="nav-link" data-scroll-target="#how-hr-uses-these-probabilities">How HR Uses These Probabilities</a></li>
+  <li><a href="#checking-the-33-confusion-matrix" id="toc-checking-the-33-confusion-matrix" class="nav-link" data-scroll-target="#checking-the-33-confusion-matrix">6.1 Checking the 3×3 Confusion Matrix</a></li>
+  </ul></li>
+  <li><a href="#quick-reference-binary-vs.-multinomial-vs.-ordinal-regression" id="toc-quick-reference-binary-vs.-multinomial-vs.-ordinal-regression" class="nav-link" data-scroll-target="#quick-reference-binary-vs.-multinomial-vs.-ordinal-regression">7. Quick Reference: Binary vs.&nbsp;Multinomial vs.&nbsp;Ordinal Regression</a></li>
+  <li><a href="#practice-datasets" id="toc-practice-datasets" class="nav-link" data-scroll-target="#practice-datasets">Practice datasets</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<p>In business analytics, we often want to predict outcomes that fall into <strong>ordered categories</strong>—ranked tiers where higher clearly means “more” or “better,” even though the exact gap between tiers is not a dollar amount or test score:</p>
+<ul>
+<li><strong>Employee Performance Rating:</strong> <code>Bottom</code> &lt; <code>Middle</code> &lt; <code>Top</code></li>
+<li><strong>Customer Satisfaction Survey:</strong> <code>Dissatisfied</code> &lt; <code>Neutral</code> &lt; <code>Satisfied</code> &lt; <code>Very Satisfied</code></li>
+<li><strong>Credit Risk Grade:</strong> <code>High Risk</code> &lt; <code>Medium Risk</code> &lt; <code>Low Risk</code></li>
+<li><strong>Hotel or Product Review:</strong> <code>1 Star</code> &lt; <code>2 Stars</code> &lt; <code>3 Stars</code> &lt; <code>4 Stars</code> &lt; <code>5 Stars</code></li>
+</ul>
+<p>Why not use standard linear regression (<code>1, 2, 3</code>) or <a href="https://adsheilbronn.github.io/posts/nominallogreg/">Multinomial Logistic Regression</a>?</p>
+<ul>
+<li><strong>Linear regression</strong> assumes the jump from <code>Bottom</code> to <code>Middle</code> is <em>identical</em> to the jump from <code>Middle</code> to <code>Top</code>, and can predict impossible values like <code>0.4</code> or <code>3.8</code>.</li>
+<li><strong>Multinomial logistic regression</strong> works, but it throws away the natural ranking order and estimates separate equations for every tier—making results harder to interpret when there are many categories.</li>
+</ul>
+<p><strong>Ordinal Logistic Regression</strong> (specifically the <em>Proportional Odds</em> model) is built for ordered tiers. It respects the ranking order and gives <strong>one clean Odds Ratio per predictor</strong>, telling you how much that variable increases (or decreases) the odds of moving into a <strong>higher tier</strong>.</p>
+<p>In this tutorial, you will explore a real HR management dataset (<code>managers.csv</code>), inspect every variable, and interpret each part of an ordinal logistic regression output in easy English.</p>
+<hr>
+<section id="the-plain-english-idea-hurdles-thresholds-proportional-odds" class="level1">
+<h1>1. The Plain-English Idea: Hurdles (Thresholds) &amp; Proportional Odds</h1>
+<p>Think of manager performance as a ladder with <strong>3 rungs</strong>: <code>Bottom</code>, <code>Middle</code>, and <code>Top</code>. Behind the scenes, there are <strong>two hurdles (called thresholds or cutpoints)</strong> separating the rungs:</p>
+<ol type="1">
+<li><strong>Hurdle 1 (<code>Bottom | Middle</code>):</strong> Moving from <code>Bottom</code> into <code>Middle or Top</code></li>
+<li><strong>Hurdle 2 (<code>Middle | Top</code>):</strong> Moving from <code>Bottom or Middle</code> into <code>Top</code></li>
+</ol>
+<p>Instead of fitting two completely unrelated models, Ordinal Logistic Regression assumes <strong>Proportional Odds</strong>: <em>each predictor pushes a manager upward (or downward) with the same Odds Ratio across every hurdle</em>. That is why you only have to read <strong>one Odds Ratio per predictor</strong>!</p>
+<hr>
+</section>
+<section id="dataset-description-sales-manager-performance-managers.csv" class="level1">
+<h1>2. Dataset Description: Sales Manager Performance (<code>managers.csv</code>)</h1>
+<p>For this tutorial, we use the open-source <strong><code>managers.csv</code></strong> dataset from Chapter 7 of Keith McNulty’s <a href="https://peopleanalytics-regression-book.org/ordinal-logistic-regression.html"><em>Handbook of Regression Modeling in People Analytics</em></a>.</p>
+<p>The dataset tracks <strong>571 managers</strong> in a sales organization across <strong>13 variables</strong>, recording their annual performance tier along with tenure, hiring source, test scores, team size, workload, and work location:</p>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description &amp; Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>performance_group</code></strong></td>
+<td style="text-align: left;"><strong>Target (Outcome)</strong></td>
+<td style="text-align: left;">Ordinal (<code>Bottom</code> &lt; <code>Middle</code> &lt; <code>Top</code>)</td>
+<td style="text-align: left;">Annual performance review rating (<code>Bottom</code>, <code>Middle</code>, <code>Top</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>yrs_employed</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Total years employed at the company (<code>2.0</code> to <code>6.0</code> years).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>manager_hire</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical (<code>N</code> / <code>Y</code>)</td>
+<td style="text-align: left;"><code>Y</code> = Hired directly from outside as a manager; <code>N</code> = Promoted internally.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>test_score</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Score on a manager aptitude/ability test (<code>0</code> to <code>500</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>group_size</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Count)</td>
+<td style="text-align: left;">Number of direct-report employees managed (<code>5</code> to <code>25</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>concern_flag</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical (<code>N</code> / <code>Y</code>)</td>
+<td style="text-align: left;"><code>Y</code> = Formal complaint filed by a team member; <code>N</code> = No complaint.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>mobile_flag</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical (<code>N</code> / <code>Y</code>)</td>
+<td style="text-align: left;"><code>Y</code> = Works primarily remotely/mobile; <code>N</code> = Office-based.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>customers</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Count)</td>
+<td style="text-align: left;">Number of customer accounts managed (<code>10</code> to <code>40</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>high_hours_flag</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical (<code>N</code> / <code>Y</code>)</td>
+<td style="text-align: left;"><code>Y</code> = Flagged as consistently working high hours; <code>N</code> = Normal hours.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>transfers</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Numerical (Count)</td>
+<td style="text-align: left;">Number of internal job/team transfers (<code>0</code> to <code>5</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>reduced_schedule</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical (<code>N</code> / <code>Y</code>)</td>
+<td style="text-align: left;"><code>Y</code> = Works a reduced schedule; <code>N</code> = Full-time schedule.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>city</code></strong></td>
+<td style="text-align: left;">Predictor</td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Office city (<code>Chicago</code>, <code>Houston</code>, <code>New York</code>, <code>Orlando</code>, <code>San Francisco</code>, <code>Toronto</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>employee_id</code></strong></td>
+<td style="text-align: left;">Identifier</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Unique anonymized manager ID (excluded from modeling).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Business Question:</strong> <em>What factors distinguish Top-performing managers from Middle and Bottom performers—and should HR adjust hiring or workload policies based on the evidence?</em></p>
+<hr>
+</section>
+<section id="variable-inspection-exploratory-data-analysis" class="level1">
+<h1>3. Variable Inspection &amp; Exploratory Data Analysis</h1>
+<p>Before fitting any model, we inspect variable types, missing values, category counts, and how each predictor varies across the three performance tiers.</p>
+<section id="structure-sample-rows-and-missing-values" class="level3">
+<h3 class="anchored" data-anchor-id="structure-sample-rows-and-missing-values">3.1 Structure, Sample Rows, and Missing Values</h3>
+<pre class="text"><code>Dimensions: 571 rows x 13 columns
+
+First 8 observations (key columns):
+  employee_id performance_group yrs_employed manager_hire test_score group_size concern_flag high_hours_flag transfers
+1    c4578853            Bottom          4.6            N        205         10            N               N         0
+2    a7d7afd6            Middle          5.3            N        227         14            N               N         0
+3    272b93f1            Bottom          5.2            N        227         10            N               N         0
+4    be8b6baa            Middle          4.9            N        273         19            N               Y         0
+5    a18ecc4e            Bottom          4.9            N        227         17            Y               Y         5
+6    d665821e            Middle          4.3            N        159         10            N               N         0
+7    18c20092            Middle          4.8            N        250         13            N               N         0
+8    dcc07942            Middle          5.0            N        326         13            N               N         3
+
+Missing values across all 13 columns: 0</code></pre>
+<p><strong>Inspection Takeaway:</strong> All <code>571</code> manager records are complete with <strong>zero missing values</strong>. Because <code>employee_id</code> is just a unique ID hash, we drop it before modeling.</p>
+</section>
+<section id="distributions-summary-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="distributions-summary-statistics">3.2 Distributions &amp; Summary Statistics</h3>
+<pre class="text"><code>Target variable (performance_group):
+Bottom : 129 (22.6%)
+Middle : 376 (65.8%)
+Top    :  66 (11.6%)
+
+Categorical predictors:
+manager_hire     : N = 542 (94.9%) | Y = 29  (5.1%)
+concern_flag     : N = 514 (90.0%) | Y = 57  (10.0%)
+mobile_flag      : N = 433 (75.8%) | Y = 138 (24.2%)
+high_hours_flag  : N = 345 (60.4%) | Y = 226 (39.6%)
+reduced_schedule : N = 428 (75.0%) | Y = 143 (25.0%)
+
+Numerical predictors (Min / Median / Mean / Max):
+yrs_employed : 2.00 /  4.60 /   4.60 /   6.00
+test_score   : 0.00 / 235.0 / 240.20 / 500.00
+group_size   : 5.00 / 11.00 /  11.82 /  25.00
+customers    : 10.0 / 20.00 /  21.06 /  40.00
+transfers    : 0.00 /  0.00 /   0.80 /   5.00</code></pre>
+<p><strong>What to Notice in Variable Inspection:</strong> 1. <strong>Middle-heavy outcome (<code>65.8%</code>):</strong> Like most real corporate performance curves, roughly two-thirds of managers sit in <code>Middle</code>, <code>22.6%</code> in <code>Bottom</code>, and <code>11.6%</code> in <code>Top</code>. 2. <strong>Small external-hire group (<code>manager_hire = Y</code>):</strong> Only <code>29</code> managers (<code>5.1%</code>) were hired directly from outside as managers, compared to <code>542</code> promoted internally. Keep an eye on its wider confidence interval later! 3. <strong>Clear numeric ranges:</strong> <code>test_score</code> spans a wide <code>0–500</code> scale (so a 1-point change is tiny, while a 50-point change is meaningful), whereas <code>yrs_employed</code> spans a tight <code>2–6</code> years.</p>
+</section>
+<section id="comparing-predictors-across-performance-tiers" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-predictors-across-performance-tiers">3.3 Comparing Predictors Across Performance Tiers</h3>
+<pre class="text"><code>Average Values by Performance Tier:
+  performance_group yrs_employed test_score group_size customers transfers
+1            Bottom         4.75     218.71      11.36     20.96      0.95
+2            Middle         4.58     242.02      11.84     20.98      0.79
+3               Top         4.36     271.56      12.62     21.70      0.56
+
+Performance Share (%) by High Hours Flag:
+    Bottom Middle  Top
+  N   25.5   67.0  7.5
+  Y   18.1   64.2 17.7
+
+Performance Share (%) by External Manager Hire:
+    Bottom Middle  Top
+  N   22.1   66.6 11.3
+  Y   31.0   51.7 17.2</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="eda_managers.png" class="img-fluid figure-img"></p>
+<figcaption>Exploratory variable inspection for the managers dataset</figcaption>
+</figure>
+</div>
+</section>
+<section id="key-patterns-before-running-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="key-patterns-before-running-the-model">Key Patterns Before Running the Model</h3>
+<ul>
+<li><strong><code>test_score</code> climbs steadily across tiers:</strong> <code>Bottom</code> managers average <code>218.7</code>, <code>Middle</code> managers average <code>242.0</code>, and <code>Top</code> managers average <code>271.6</code>.</li>
+<li><strong><code>high_hours_flag = Y</code> doubles the share of Top performers:</strong> <code>17.7%</code> of high-hours managers earn a <code>Top</code> rating vs.&nbsp;only <code>7.5%</code> of normal-hours managers.</li>
+<li><strong><code>yrs_employed</code> and <code>transfers</code> dip slightly in higher tiers:</strong> Top performers average fewer years in the current role (<code>4.36</code> vs.&nbsp;<code>4.75</code>) and fewer transfers (<code>0.56</code> vs.&nbsp;<code>0.95</code>).</li>
+<li><strong><code>customers</code> barely moves:</strong> <code>20.96</code>, <code>20.98</code>, and <code>21.70</code> are nearly flat across all three tiers.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="model-selection-full-model-vs.-simplified-model" class="level1">
+<h1>4. Model Selection: Full Model vs.&nbsp;Simplified Model</h1>
+<p>First, we test all 10 job/manager predictors (<code>yrs_employed</code>, <code>manager_hire</code>, <code>test_score</code>, <code>group_size</code>, <code>concern_flag</code>, <code>mobile_flag</code>, <code>customers</code>, <code>high_hours_flag</code>, <code>transfers</code>, <code>reduced_schedule</code>) in a Proportional Odds model:</p>
+<pre class="text"><code>Full 10-Predictor Model Output:
+                  Estimate Std_Error t_value p_value Odds_Ratio CI_2.5 CI_97.5
+yrs_employed       -1.2129    0.2105  -5.761 0.00000      0.297  0.197   0.449
+manager_hireY      -1.5333    0.4897  -3.131 0.00174      0.216  0.083   0.564
+test_score          0.0034    0.0012   2.923 0.00346      1.003  1.001   1.006
+group_size          0.0982    0.0343   2.858 0.00426      1.103  1.031   1.180
+concern_flagY      -0.0985    0.3078  -0.320 0.74908      0.906  0.496   1.657
+mobile_flagY       -0.1611    0.2141  -0.752 0.45196      0.851  0.559   1.295
+customers          -0.0032    0.0212  -0.150 0.88051      0.997  0.956   1.039
+high_hours_flagY    0.5579    0.2027   2.752 0.00592      1.747  1.174   2.599
+transfers          -0.2304    0.0830  -2.776 0.00550      0.794  0.675   0.935
+reduced_scheduleY  -0.1214    0.2154  -0.563 0.57314      0.886  0.581   1.351
+
+Null Deviance: 982.80 | Residual Deviance: 902.95 | AIC: 926.95 | McFadden R2: 0.0813</code></pre>
+<p>Notice that <strong>four predictors</strong> (<code>concern_flagY</code>, <code>mobile_flagY</code>, <code>customers</code>, <code>reduced_scheduleY</code>) have large <span class="math inline">\(p\)</span>-values (<code>0.45</code> to <code>0.88</code>) and 95% confidence intervals crossing <code>1.0</code>. (Similarly, adding <code>city</code> pushes AIC up even higher to <code>935.00</code>.)</p>
+<p>When we remove those 4 non-significant predictors and keep the <strong>6 meaningful drivers</strong>, the model becomes simpler and cleaner:</p>
+<pre class="text"><code>Likelihood Ratio Test (6-Predictor vs. 10-Predictor Model):
+Chi-Square = 1.241 | df = 4 | p-value = 0.8712
+AIC improved (dropped) from 926.95 to 920.19!</code></pre>
+<p>Because <code>p = 0.8712</code> is far above <code>0.05</code> and <strong>AIC drops from <code>926.95</code> to <code>920.19</code></strong>, dropping those 4 variables loses virtually zero explanatory power while giving business leaders a cleaner model.</p>
+<hr>
+</section>
+<section id="detailed-interpretation-of-the-final-ordinal-model-output" class="level1">
+<h1>5. Detailed Interpretation of the Final Ordinal Model Output</h1>
+<p>Here is the complete output of our simplified <strong>6-predictor Proportional Odds model</strong>:</p>
+<pre class="text"><code>                 Estimate Std_Error t_value p_value Odds_Ratio CI_2.5 CI_97.5
+yrs_employed      -1.2550    0.2011  -6.239 0.00000      0.285  0.192   0.423
+manager_hireY     -1.5693    0.4808  -3.264 0.00110      0.208  0.081   0.534
+test_score         0.0035    0.0012   3.002 0.00268      1.003  1.001   1.006
+group_size         0.1024    0.0325   3.154 0.00161      1.108  1.040   1.181
+high_hours_flagY   0.5494    0.1908   2.879 0.00399      1.732  1.192   2.518
+transfers         -0.2453    0.0811  -3.025 0.00249      0.782  0.667   0.917
+
+Thresholds (Cutpoints):
+Bottom|Middle     -5.1817    0.9858  -5.256 0.00000
+Middle|Top        -1.5078    0.9550  -1.579 0.11437
+
+Null Deviance: 982.80 | Residual Deviance: 904.19 | AIC: 920.19 | McFadden R2: 0.0800</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="odds_ratios_ordinal.png" class="img-fluid figure-img"></p>
+<figcaption>Odds ratios and 95% confidence intervals for higher manager performance</figcaption>
+</figure>
+</div>
+<section id="reading-every-column-in-easy-english" class="level2">
+<h2 class="anchored" data-anchor-id="reading-every-column-in-easy-english">5.1 Reading Every Column in Easy English</h2>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Output Part</th>
+<th style="text-align: left;">What It Tells You</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>Estimate</code> (Log-Odds)</strong></td>
+<td style="text-align: left;">Positive (<code>+</code>) pushes a manager <strong>up</strong> toward higher tiers (<code>Middle</code> / <code>Top</code>). Negative (<code>-</code>) pushes them <strong>down</strong> toward <code>Bottom</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>Std_Error</code></strong></td>
+<td style="text-align: left;">Measures estimation uncertainty. Smaller numbers mean more precise estimates.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>t_value</code></strong></td>
+<td style="text-align: left;"><code>Estimate / Std_Error</code>. Values further from <code>0</code> (usually beyond <span class="math inline">\(\pm 1.96\)</span>) indicate real statistical evidence.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>p_value</code></strong></td>
+<td style="text-align: left;">If <code>&lt; 0.05</code>, the variable has a statistically significant effect on performance tier. All 6 predictors here have <span class="math inline">\(p &lt; 0.004\)</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>Odds_Ratio</code> (<code>exp(Estimate)</code>)</strong></td>
+<td style="text-align: left;">The multiplier on the <strong>odds of being in a higher tier</strong> (<code>Top</code> vs.&nbsp;<code>Middle/Bottom</code>, or <code>Middle/Top</code> vs.&nbsp;<code>Bottom</code>). <strong><code>OR &gt; 1</code></strong> = higher tier odds; <strong><code>OR &lt; 1</code></strong> = lower tier odds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>Thresholds</code> (<code>Bottom|Middle</code>, <code>Middle|Top</code>)</strong></td>
+<td style="text-align: left;">The internal cutoff points separating the three tiers (analogous to intercepts). You generally <strong>do not interpret thresholds as business drivers</strong>—software uses them to calculate exact probabilities.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plain-english-interpretation-of-each-business-driver" class="level2">
+<h2 class="anchored" data-anchor-id="plain-english-interpretation-of-each-business-driver">5.2 Plain-English Interpretation of Each Business Driver</h2>
+<ol type="1">
+<li><p><strong><code>high_hours_flagY</code> (<code>OR = 1.732</code>, <code>95% CI: 1.192 – 2.518</code>, <code>p = 0.004</code>):</strong><br>
+Holding tenure, test score, team size, hiring source, and transfers constant, managers who consistently work high hours have <strong>73.2% higher odds</strong> (<code>1.732 - 1</code>) of landing in a higher performance tier than normal-hours managers.</p></li>
+<li><p><strong><code>group_size</code> (<code>OR = 1.108</code>, <code>95% CI: 1.040 – 1.181</code>, <code>p = 0.002</code>):</strong><br>
+Each additional direct report increases the odds of earning a higher performance rating by <strong>10.8%</strong>. (Either stronger managers are trusted with larger teams, or managing larger teams correlates with higher output.)</p></li>
+<li><p><strong><code>test_score</code> (<code>OR = 1.0035</code>, <code>95% CI: 1.001 – 1.006</code>, <code>p = 0.003</code>):</strong><br>
+Because <code>test_score</code> goes from <code>0</code> to <code>500</code>, <code>OR = 1.0035</code> is the effect of just <strong>1 single test point</strong> (<code>+0.35%</code> odds). Over a realistic <strong>50-point jump</strong>, the odds multiply by <span class="math inline">\(1.0035^{50} \approx 1.19\)</span>—about <strong>19% higher odds</strong> of reaching a higher performance tier!</p></li>
+<li><p><strong><code>transfers</code> (<code>OR = 0.782</code>, <code>95% CI: 0.667 – 0.917</code>, <code>p = 0.002</code>):</strong><br>
+Each additional internal transfer reduces the odds of being in a higher performance tier by <strong>21.8%</strong> (<code>1 - 0.782 = 0.218</code>). Frequent team changes may disrupt momentum or reflect struggle in prior teams.</p></li>
+<li><p><strong><code>yrs_employed</code> (<code>OR = 0.285</code>, <code>95% CI: 0.192 – 0.423</code>, <code>p &lt; 0.0001</code>):</strong><br>
+Controlling for other variables, each extra year in the company lowers the odds of being in a higher manager tier by <strong>71.5%</strong> (<code>1 - 0.285 = 0.715</code>). In sales organizations, this often happens because top performers get promoted out of the manager band quickly, while managers who stay longer in the same band skew lower!</p></li>
+<li><p><strong><code>manager_hireY</code> (<code>OR = 0.208</code>, <code>95% CI: 0.081 – 0.534</code>, <code>p = 0.001</code>):</strong><br>
+Managers hired directly from outside (<code>Y</code>) have <strong>79.2% lower odds</strong> (<code>1 - 0.208 = 0.792</code>) of achieving a higher performance tier compared to managers promoted internally (<code>N</code>), holding test scores and tenure constant. <em>(Note: Even though external hires had only 29 observations—giving a wider CI of <code>0.081–0.534</code>—the entire interval stays well below <code>1.0</code>.)</em></p></li>
+</ol>
+</section>
+<section id="model-fit-checking-the-proportional-odds-assumption" class="level2">
+<h2 class="anchored" data-anchor-id="model-fit-checking-the-proportional-odds-assumption">5.3 Model Fit &amp; Checking the Proportional Odds Assumption</h2>
+<ul>
+<li><strong>McFadden’s Pseudo-<span class="math inline">\(R^2 = 0.080\)</span> (<code>8.0%</code>):</strong><br>
+Even though all 6 predictors are statistically significant (<span class="math inline">\(p &lt; 0.005\)</span>), they explain only <code>8.0%</code> of the deviance in ratings (<code>982.80</code> <span class="math inline">\(\to\)</span> <code>904.19</code>). In HR analytics, that is completely realistic: real human performance depends heavily on coaching, local market luck, and leadership traits not recorded in HR spreadsheets!</li>
+<li><strong>Does the Proportional Odds (“Equal Slopes”) Assumption Make Sense?</strong><br>
+We can informally check by comparing Odds Ratios across the two separate hurdles (<code>Bottom</code> vs.&nbsp;<code>Middle/Top</code>, and <code>Bottom/Middle</code> vs.&nbsp;<code>Top</code>):</li>
+</ul>
+<pre class="text"><code>                 Ordinal_OR Cut1 (Mid/Top vs Bot) Cut2 (Top vs Bot/Mid)
+yrs_employed          0.285                 0.310                 0.294
+manager_hireY         0.208                 0.187                 0.374
+test_score            1.003                 1.004                 1.004
+group_size            1.108                 1.103                 1.132
+high_hours_flagY      1.732                 1.394                 2.429
+transfers             0.782                 0.799                 0.713</code></pre>
+<p>Notice how consistent the directions and magnitudes are across both hurdles (<code>yrs_employed</code>: <code>0.31</code> vs.&nbsp;<code>0.29</code>; <code>test_score</code>: <code>1.004</code> vs.&nbsp;<code>1.004</code>; <code>group_size</code>: <code>1.10</code> vs.&nbsp;<code>1.13</code>; <code>transfers</code>: <code>0.80</code> vs.&nbsp;<code>0.71</code>). That confirms our proportional odds model summarizes the data well.</p>
+<hr>
+</section>
+</section>
+<section id="predicted-probabilities-classification-accuracy" class="level1">
+<h1>6. Predicted Probabilities &amp; Classification Accuracy</h1>
+<p>Instead of reading log-odds or thresholds manually, software turns the model into <strong>predicted probabilities</strong> for each tier (<code>Bottom</code>, <code>Middle</code>, <code>Top</code>) that always sum to <strong>100%</strong>.</p>
+<pre class="text"><code>                                                 Profile Bottom Middle   Top
+1 High-Potential Internal (3.5 yrs, Score 350, High Hrs)  0.016  0.380 0.604
+2       Typical Manager (4.6 yrs, Score 235, Normal Hrs)  0.205  0.705 0.090
+3 Veteran External Hire (5.5 yrs, External, 2 Transfers)  0.880  0.117 0.003
+4   Struggling Veteran (5.5 yrs, Score 150, 3 Transfers)  0.733  0.258 0.009</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="predicted_probs_ordinal.png" class="img-fluid figure-img"></p>
+<figcaption>Predicted tier probabilities across aptitude test scores for internal vs external hires</figcaption>
+</figure>
+</div>
+<section id="how-hr-uses-these-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="how-hr-uses-these-probabilities">How HR Uses These Probabilities</h3>
+<ul>
+<li><strong>Profile 1 (<code>Top = 60.4%</code>, <code>Middle = 38.0%</code>, <code>Bottom = 1.6%</code>):</strong> An internally promoted manager with strong test scores (<code>350</code>), large team (<code>15</code>), high hours, and zero transfers has over a <strong>60% chance of reaching <code>Top</code> performer</strong>.</li>
+<li><strong>Profile 2 (<code>Middle = 70.5%</code>):</strong> An average manager sits squarely in the <code>Middle</code> tier (<code>70.5%</code>).</li>
+<li><strong>Profile 3 (<code>Bottom = 88.0%</code>):</strong> An externally hired manager with <code>5.5</code> years and <code>2</code> transfers has an <strong>88.0% predicted risk of landing in <code>Bottom</code></strong>.</li>
+<li><strong>Chart Takeaway:</strong> Notice how the <strong>green <code>Top</code> curve</strong> rises gently with higher test scores for internally promoted managers, while the <strong>red <code>Bottom</code> curve</strong> dominates for externally hired managers unless their test scores are very high (<code>&gt; 320</code>).</li>
+</ul>
+</section>
+<section id="checking-the-33-confusion-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="checking-the-33-confusion-matrix">6.1 Checking the 3×3 Confusion Matrix</h3>
+<pre class="text"><code>         Actual
+Predicted Bottom Middle Top
+   Bottom     15     13   0
+   Middle    114    363  66
+   Top         0      0   0
+
+Overall Accuracy: 66.2%</code></pre>
+<p><strong>Important Business Lesson:</strong> Why does simple hard-label classification (<code>Accuracy = 66.2%</code>) predict almost everyone as <code>Middle</code> and nobody as <code>Top</code>?<br>
+Because <code>65.8%</code> of all managers are <code>Middle</code> performers and our model explains <code>8.0%</code> of variance (<code>Pseudo-R2 = 0.08</code>). When one middle category dominates and predictors have moderate signal, <strong>predicted probabilities (<code>Bottom = 88%</code> vs.&nbsp;<code>Top = 60%</code>) are far more actionable</strong> for coaching and talent planning than rigid class labels!</p>
+<hr>
+</section>
+</section>
+<section id="quick-reference-binary-vs.-multinomial-vs.-ordinal-regression" class="level1">
+<h1>7. Quick Reference: Binary vs.&nbsp;Multinomial vs.&nbsp;Ordinal Regression</h1>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Binary Logistic</th>
+<th style="text-align: left;">Multinomial Logistic</th>
+<th style="text-align: left;"><strong>Ordinal Logistic</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Outcome (<span class="math inline">\(Y\)</span>)</strong></td>
+<td style="text-align: left;">2 categories (<code>Yes</code> / <code>No</code>)</td>
+<td style="text-align: left;">3+ <strong>unordered</strong> categories (<code>Plan A / B / C</code>)</td>
+<td style="text-align: left;">3+ <strong>ordered</strong> tiers (<code>Bottom &lt; Middle &lt; Top</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Number of Equations</strong></td>
+<td style="text-align: left;"><code>1</code> equation</td>
+<td style="text-align: left;"><code>K - 1</code> separate equations</td>
+<td style="text-align: left;"><code>1</code> shared slope + <code>K - 1</code> thresholds</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Odds Ratio Meaning</strong></td>
+<td style="text-align: left;">Odds of <code>Yes</code> vs.&nbsp;<code>No</code></td>
+<td style="text-align: left;">Odds of category <code>j</code> vs.&nbsp;Reference</td>
+<td style="text-align: left;">Odds of moving to <strong>any higher tier</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Key Assumption</strong></td>
+<td style="text-align: left;">Independent observations</td>
+<td style="text-align: left;">Independence of Irrelevant Alternatives (IIA)</td>
+<td style="text-align: left;"><strong>Proportional Odds</strong> (same slope across tiers)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Output to Report</strong></td>
+<td style="text-align: left;">Odds Ratios, <span class="math inline">\(p\)</span>-values, Probabilities</td>
+<td style="text-align: left;">Relative Odds Ratios per category, Omnibus LRT</td>
+<td style="text-align: left;">Shared Odds Ratios, <span class="math inline">\(p\)</span>-values, Tier Probabilities</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="practice-datasets" class="level1">
+<h1>Practice datasets</h1>
+<p>Ordinal logistic regression is designed for <strong>ranked categorical outcomes with 3 or more ordered tiers</strong> (e.g., ratings, risk grades, or satisfaction levels).</p>
+<ul>
+<li><strong>Sales Manager Performance (<code>managers.csv</code>):</strong> Predicts ordered manager performance (<code>Bottom &lt; Middle &lt; Top</code>) from tenure, hiring source, aptitude test score, team size, high hours, and transfers.</li>
+<li><strong>Wine Quality Dataset (UCI Repository):</strong> Models wine quality ratings (ordered score categories such as <em>Low</em>, <em>Medium</em>, <em>High</em>) from acidity, residual sugar, alcohol content, and sulfates.</li>
+<li><strong>Customer Satisfaction / NPS Tier Survey:</strong> Predicts ordered survey responses (<em>Dissatisfied</em> &lt; <em>Neutral</em> &lt; <em>Satisfied</em> &lt; <em>Very Satisfied</em>) using wait time, product price, and support resolution speed.</li>
+<li><strong>Corporate Credit Rating Dataset:</strong> Predicts ordered credit tiers (<em>Speculative</em> &lt; <em>Investment Grade</em> &lt; <em>Prime</em>) from debt-to-equity ratio, cash flow, and profitability margins.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/adsheilbronn\.github\.io\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
