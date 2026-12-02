@@ -180,20 +180,20 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-plain-english-idea-hurdles-thresholds-proportional-odds" id="toc-the-plain-english-idea-hurdles-thresholds-proportional-odds" class="nav-link active" data-scroll-target="#the-plain-english-idea-hurdles-thresholds-proportional-odds">1. The Plain-English Idea: Hurdles (Thresholds) &amp; Proportional Odds</a></li>
+  <li><a href="#the-idea-hurdles-thresholds-proportional-odds" id="toc-the-idea-hurdles-thresholds-proportional-odds" class="nav-link active" data-scroll-target="#the-idea-hurdles-thresholds-proportional-odds">1. The Idea: Hurdles (Thresholds) &amp; Proportional Odds</a></li>
   <li><a href="#dataset-description-sales-manager-performance-managers.csv" id="toc-dataset-description-sales-manager-performance-managers.csv" class="nav-link" data-scroll-target="#dataset-description-sales-manager-performance-managers.csv">2. Dataset Description: Sales Manager Performance (<code>managers.csv</code>)</a></li>
   <li><a href="#variable-inspection-exploratory-data-analysis" id="toc-variable-inspection-exploratory-data-analysis" class="nav-link" data-scroll-target="#variable-inspection-exploratory-data-analysis">3. Variable Inspection &amp; Exploratory Data Analysis</a>
   <ul class="collapse">
   <li><a href="#structure-sample-rows-and-missing-values" id="toc-structure-sample-rows-and-missing-values" class="nav-link" data-scroll-target="#structure-sample-rows-and-missing-values">3.1 Structure, Sample Rows, and Missing Values</a></li>
-  <li><a href="#distributions-summary-statistics" id="toc-distributions-summary-statistics" class="nav-link" data-scroll-target="#distributions-summary-statistics">3.2 Distributions &amp; Summary Statistics</a></li>
-  <li><a href="#comparing-predictors-across-performance-tiers" id="toc-comparing-predictors-across-performance-tiers" class="nav-link" data-scroll-target="#comparing-predictors-across-performance-tiers">3.3 Comparing Predictors Across Performance Tiers</a></li>
+  <li><a href="#distributions-summary-statistics" id="toc-distributions-summary-statistics" class="nav-link" data-scroll-target="#distributions-summary-statistics">3.1 Distributions &amp; Summary Statistics</a></li>
+  <li><a href="#comparing-predictors-across-performance-tiers" id="toc-comparing-predictors-across-performance-tiers" class="nav-link" data-scroll-target="#comparing-predictors-across-performance-tiers">3.2 Comparing Predictors Across Performance Tiers</a></li>
   <li><a href="#key-patterns-before-running-the-model" id="toc-key-patterns-before-running-the-model" class="nav-link" data-scroll-target="#key-patterns-before-running-the-model">Key Patterns Before Running the Model</a></li>
   </ul></li>
   <li><a href="#model-selection-full-model-vs.-simplified-model" id="toc-model-selection-full-model-vs.-simplified-model" class="nav-link" data-scroll-target="#model-selection-full-model-vs.-simplified-model">4. Model Selection: Full Model vs.&nbsp;Simplified Model</a></li>
   <li><a href="#detailed-interpretation-of-the-final-ordinal-model-output" id="toc-detailed-interpretation-of-the-final-ordinal-model-output" class="nav-link" data-scroll-target="#detailed-interpretation-of-the-final-ordinal-model-output">5. Detailed Interpretation of the Final Ordinal Model Output</a>
   <ul class="collapse">
-  <li><a href="#reading-every-column-in-easy-english" id="toc-reading-every-column-in-easy-english" class="nav-link" data-scroll-target="#reading-every-column-in-easy-english">5.1 Reading Every Column in Easy English</a></li>
-  <li><a href="#plain-english-interpretation-of-each-business-driver" id="toc-plain-english-interpretation-of-each-business-driver" class="nav-link" data-scroll-target="#plain-english-interpretation-of-each-business-driver">5.2 Plain-English Interpretation of Each Business Driver</a></li>
+  <li><a href="#reading-every-column-in-the-output" id="toc-reading-every-column-in-the-output" class="nav-link" data-scroll-target="#reading-every-column-in-the-output">5.1 Reading Every Column in the output</a></li>
+  <li><a href="#interpretation-of-each-business-driver" id="toc-interpretation-of-each-business-driver" class="nav-link" data-scroll-target="#interpretation-of-each-business-driver">5.2 Interpretation of Each Business Driver</a></li>
   <li><a href="#model-fit-checking-the-proportional-odds-assumption" id="toc-model-fit-checking-the-proportional-odds-assumption" class="nav-link" data-scroll-target="#model-fit-checking-the-proportional-odds-assumption">5.3 Model Fit &amp; Checking the Proportional Odds Assumption</a></li>
   </ul></li>
   <li><a href="#predicted-probabilities-classification-accuracy" id="toc-predicted-probabilities-classification-accuracy" class="nav-link" data-scroll-target="#predicted-probabilities-classification-accuracy">6. Predicted Probabilities &amp; Classification Accuracy</a>
@@ -226,10 +226,10 @@ window.Quarto = {
 <li><strong>Multinomial logistic regression</strong> works, but it throws away the natural ranking order and estimates separate equations for every tier—making results harder to interpret when there are many categories.</li>
 </ul>
 <p><strong>Ordinal Logistic Regression</strong> (specifically the <em>Proportional Odds</em> model) is built for ordered tiers. It respects the ranking order and gives <strong>one clean Odds Ratio per predictor</strong>, telling you how much that variable increases (or decreases) the odds of moving into a <strong>higher tier</strong>.</p>
-<p>In this tutorial, you will explore a real HR management dataset (<code>managers.csv</code>), inspect every variable, and interpret each part of an ordinal logistic regression output in easy English.</p>
+<p>In this tutorial, you will explore a real HR management dataset (<code>managers.csv</code>), inspect every variable, and interpret each part of an ordinal logistic regression output.</p>
 <hr>
-<section id="the-plain-english-idea-hurdles-thresholds-proportional-odds" class="level1">
-<h1>1. The Plain-English Idea: Hurdles (Thresholds) &amp; Proportional Odds</h1>
+<section id="the-idea-hurdles-thresholds-proportional-odds" class="level1">
+<h1>1. The Idea: Hurdles (Thresholds) &amp; Proportional Odds</h1>
 <p>Think of manager performance as a ladder with <strong>3 rungs</strong>: <code>Bottom</code>, <code>Middle</code>, and <code>Top</code>. Behind the scenes, there are <strong>two hurdles (called thresholds or cutpoints)</strong> separating the rungs:</p>
 <ol type="1">
 <li><strong>Hurdle 1 (<code>Bottom | Middle</code>):</strong> Moving from <code>Bottom</code> into <code>Middle or Top</code></li>
@@ -338,7 +338,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>Business Question:</strong> <em>What factors distinguish Top-performing managers from Middle and Bottom performers—and should HR adjust hiring or workload policies based on the evidence?</em></p>
+<p><strong>Research Question:</strong> <em>What factors distinguish Top-performing managers from Middle and Bottom performers—and should HR adjust hiring or workload policies based on the evidence?</em></p>
 <hr>
 </section>
 <section id="variable-inspection-exploratory-data-analysis" class="level1">
@@ -346,61 +346,43 @@ window.Quarto = {
 <p>Before fitting any model, we inspect variable types, missing values, category counts, and how each predictor varies across the three performance tiers.</p>
 <section id="structure-sample-rows-and-missing-values" class="level3">
 <h3 class="anchored" data-anchor-id="structure-sample-rows-and-missing-values">3.1 Structure, Sample Rows, and Missing Values</h3>
-<pre class="text"><code>Dimensions: 571 rows x 13 columns
-
-First 8 observations (key columns):
-  employee_id performance_group yrs_employed manager_hire test_score group_size concern_flag high_hours_flag transfers
-1    c4578853            Bottom          4.6            N        205         10            N               N         0
-2    a7d7afd6            Middle          5.3            N        227         14            N               N         0
-3    272b93f1            Bottom          5.2            N        227         10            N               N         0
-4    be8b6baa            Middle          4.9            N        273         19            N               Y         0
-5    a18ecc4e            Bottom          4.9            N        227         17            Y               Y         5
-6    d665821e            Middle          4.3            N        159         10            N               N         0
-7    18c20092            Middle          4.8            N        250         13            N               N         0
-8    dcc07942            Middle          5.0            N        326         13            N               N         3
-
-Missing values across all 13 columns: 0</code></pre>
-<p><strong>Inspection Takeaway:</strong> All <code>571</code> manager records are complete with <strong>zero missing values</strong>. Because <code>employee_id</code> is just a unique ID hash, we drop it before modeling.</p>
+<p>All <code>571</code> manager records are complete with <strong>zero missing values</strong>. Because <code>employee_id</code> is just a unique ID hash, we drop it before modeling. Besides, <code>group_size</code>, <code>yrs_employed</code>, <code>test_score</code>, <code>customers</code> and <code>transfers</code> are converted as <code>continous</code> variable in Jamovi.</p>
 </section>
 <section id="distributions-summary-statistics" class="level3">
-<h3 class="anchored" data-anchor-id="distributions-summary-statistics">3.2 Distributions &amp; Summary Statistics</h3>
-<pre class="text"><code>Target variable (performance_group):
-Bottom : 129 (22.6%)
-Middle : 376 (65.8%)
-Top    :  66 (11.6%)
-
-Categorical predictors:
-manager_hire     : N = 542 (94.9%) | Y = 29  (5.1%)
-concern_flag     : N = 514 (90.0%) | Y = 57  (10.0%)
-mobile_flag      : N = 433 (75.8%) | Y = 138 (24.2%)
-high_hours_flag  : N = 345 (60.4%) | Y = 226 (39.6%)
-reduced_schedule : N = 428 (75.0%) | Y = 143 (25.0%)
-
-Numerical predictors (Min / Median / Mean / Max):
-yrs_employed : 2.00 /  4.60 /   4.60 /   6.00
-test_score   : 0.00 / 235.0 / 240.20 / 500.00
-group_size   : 5.00 / 11.00 /  11.82 /  25.00
-customers    : 10.0 / 20.00 /  21.06 /  40.00
-transfers    : 0.00 /  0.00 /   0.80 /   5.00</code></pre>
-<p><strong>What to Notice in Variable Inspection:</strong> 1. <strong>Middle-heavy outcome (<code>65.8%</code>):</strong> Like most real corporate performance curves, roughly two-thirds of managers sit in <code>Middle</code>, <code>22.6%</code> in <code>Bottom</code>, and <code>11.6%</code> in <code>Top</code>. 2. <strong>Small external-hire group (<code>manager_hire = Y</code>):</strong> Only <code>29</code> managers (<code>5.1%</code>) were hired directly from outside as managers, compared to <code>542</code> promoted internally. Keep an eye on its wider confidence interval later! 3. <strong>Clear numeric ranges:</strong> <code>test_score</code> spans a wide <code>0–500</code> scale (so a 1-point change is tiny, while a 50-point change is meaningful), whereas <code>yrs_employed</code> spans a tight <code>2–6</code> years.</p>
+<h3 class="anchored" data-anchor-id="distributions-summary-statistics">3.1 Distributions &amp; Summary Statistics</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img1.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img2.png" class="img-fluid figure-img"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
+<p><strong>What to Notice in Variable Inspection:</strong></p>
+<ol type="1">
+<li><p><strong>Middle-heavy outcome (<code>65.8%</code>):</strong> Like most real corporate performance curves, roughly two-thirds of managers sit in <code>Middle</code>, <code>22.6%</code> in <code>Bottom</code>, and <code>11.6%</code> in <code>Top</code>.</p></li>
+<li><p><strong>Small external-hire group (<code>manager_hire = Y</code>):</strong> Only <code>29</code> managers (<code>5.1%</code>) were hired directly from outside as managers, compared to <code>542</code> promoted internally. Keep an eye on its wider confidence interval later!</p></li>
+<li><p><strong>Clear numeric ranges:</strong> <code>test_score</code> spans a wide <code>0–500</code> scale (so a 1-point change is tiny, while a 50-point change is meaningful), whereas <code>yrs_employed</code> spans a tight <code>2–6</code> years.</p></li>
+</ol>
 </section>
 <section id="comparing-predictors-across-performance-tiers" class="level3">
-<h3 class="anchored" data-anchor-id="comparing-predictors-across-performance-tiers">3.3 Comparing Predictors Across Performance Tiers</h3>
-<pre class="text"><code>Average Values by Performance Tier:
-  performance_group yrs_employed test_score group_size customers transfers
-1            Bottom         4.75     218.71      11.36     20.96      0.95
-2            Middle         4.58     242.02      11.84     20.98      0.79
-3               Top         4.36     271.56      12.62     21.70      0.56
-
-Performance Share (%) by High Hours Flag:
-    Bottom Middle  Top
-  N   25.5   67.0  7.5
-  Y   18.1   64.2 17.7
-
-Performance Share (%) by External Manager Hire:
-    Bottom Middle  Top
-  N   22.1   66.6 11.3
-  Y   31.0   51.7 17.2</code></pre>
+<h3 class="anchored" data-anchor-id="comparing-predictors-across-performance-tiers">3.2 Comparing Predictors Across Performance Tiers</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img3.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Cross table</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img4.png" class="img-fluid figure-img" width="500"></p>
+<figcaption>Cross table</figcaption>
+</figure>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="eda_managers.png" class="img-fluid figure-img"></p>
@@ -411,10 +393,10 @@ Performance Share (%) by External Manager Hire:
 <section id="key-patterns-before-running-the-model" class="level3">
 <h3 class="anchored" data-anchor-id="key-patterns-before-running-the-model">Key Patterns Before Running the Model</h3>
 <ul>
-<li><strong><code>test_score</code> climbs steadily across tiers:</strong> <code>Bottom</code> managers average <code>218.7</code>, <code>Middle</code> managers average <code>242.0</code>, and <code>Top</code> managers average <code>271.6</code>.</li>
-<li><strong><code>high_hours_flag = Y</code> doubles the share of Top performers:</strong> <code>17.7%</code> of high-hours managers earn a <code>Top</code> rating vs.&nbsp;only <code>7.5%</code> of normal-hours managers.</li>
-<li><strong><code>yrs_employed</code> and <code>transfers</code> dip slightly in higher tiers:</strong> Top performers average fewer years in the current role (<code>4.36</code> vs.&nbsp;<code>4.75</code>) and fewer transfers (<code>0.56</code> vs.&nbsp;<code>0.95</code>).</li>
-<li><strong><code>customers</code> barely moves:</strong> <code>20.96</code>, <code>20.98</code>, and <code>21.70</code> are nearly flat across all three tiers.</li>
+<li><p><strong><code>test_score</code> climbs steadily across tiers:</strong> <code>Bottom</code> managers average <code>218.7</code>, <code>Middle</code> managers average <code>242.0</code>, and <code>Top</code> managers average <code>271.6</code>.</p></li>
+<li><p><strong><code>high_hours_flag = Y</code> doubles the share of Top performers:</strong> <code>17.7%</code> of high-hours managers earn a <code>Top</code> rating vs.&nbsp;only <code>7.5%</code> of normal-hours managers.</p></li>
+<li><p><strong><code>yrs_employed</code> and <code>transfers</code> dip slightly in higher tiers:</strong> Top performers average fewer years in the current role (<code>4.36</code> vs.&nbsp;<code>4.75</code>) and fewer transfers (<code>0.56</code> vs.&nbsp;<code>0.95</code>).</p></li>
+<li><p><strong><code>customers</code> barely moves:</strong> <code>20.96</code>, <code>20.98</code>, and <code>21.70</code> are nearly flat across all three tiers.</p></li>
 </ul>
 <hr>
 </section>
@@ -422,20 +404,12 @@ Performance Share (%) by External Manager Hire:
 <section id="model-selection-full-model-vs.-simplified-model" class="level1">
 <h1>4. Model Selection: Full Model vs.&nbsp;Simplified Model</h1>
 <p>First, we test all 10 job/manager predictors (<code>yrs_employed</code>, <code>manager_hire</code>, <code>test_score</code>, <code>group_size</code>, <code>concern_flag</code>, <code>mobile_flag</code>, <code>customers</code>, <code>high_hours_flag</code>, <code>transfers</code>, <code>reduced_schedule</code>) in a Proportional Odds model:</p>
-<pre class="text"><code>Full 10-Predictor Model Output:
-                  Estimate Std_Error t_value p_value Odds_Ratio CI_2.5 CI_97.5
-yrs_employed       -1.2129    0.2105  -5.761 0.00000      0.297  0.197   0.449
-manager_hireY      -1.5333    0.4897  -3.131 0.00174      0.216  0.083   0.564
-test_score          0.0034    0.0012   2.923 0.00346      1.003  1.001   1.006
-group_size          0.0982    0.0343   2.858 0.00426      1.103  1.031   1.180
-concern_flagY      -0.0985    0.3078  -0.320 0.74908      0.906  0.496   1.657
-mobile_flagY       -0.1611    0.2141  -0.752 0.45196      0.851  0.559   1.295
-customers          -0.0032    0.0212  -0.150 0.88051      0.997  0.956   1.039
-high_hours_flagY    0.5579    0.2027   2.752 0.00592      1.747  1.174   2.599
-transfers          -0.2304    0.0830  -2.776 0.00550      0.794  0.675   0.935
-reduced_scheduleY  -0.1214    0.2154  -0.563 0.57314      0.886  0.581   1.351
-
-Null Deviance: 982.80 | Residual Deviance: 902.95 | AIC: 926.95 | McFadden R2: 0.0813</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img5.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Full model</figcaption>
+</figure>
+</div>
 <p>Notice that <strong>four predictors</strong> (<code>concern_flagY</code>, <code>mobile_flagY</code>, <code>customers</code>, <code>reduced_scheduleY</code>) have large <span class="math inline">\(p\)</span>-values (<code>0.45</code> to <code>0.88</code>) and 95% confidence intervals crossing <code>1.0</code>. (Similarly, adding <code>city</code> pushes AIC up even higher to <code>935.00</code>.)</p>
 <p>When we remove those 4 non-significant predictors and keep the <strong>6 meaningful drivers</strong>, the model becomes simpler and cleaner:</p>
 <pre class="text"><code>Likelihood Ratio Test (6-Predictor vs. 10-Predictor Model):
@@ -447,27 +421,14 @@ AIC improved (dropped) from 926.95 to 920.19!</code></pre>
 <section id="detailed-interpretation-of-the-final-ordinal-model-output" class="level1">
 <h1>5. Detailed Interpretation of the Final Ordinal Model Output</h1>
 <p>Here is the complete output of our simplified <strong>6-predictor Proportional Odds model</strong>:</p>
-<pre class="text"><code>                 Estimate Std_Error t_value p_value Odds_Ratio CI_2.5 CI_97.5
-yrs_employed      -1.2550    0.2011  -6.239 0.00000      0.285  0.192   0.423
-manager_hireY     -1.5693    0.4808  -3.264 0.00110      0.208  0.081   0.534
-test_score         0.0035    0.0012   3.002 0.00268      1.003  1.001   1.006
-group_size         0.1024    0.0325   3.154 0.00161      1.108  1.040   1.181
-high_hours_flagY   0.5494    0.1908   2.879 0.00399      1.732  1.192   2.518
-transfers         -0.2453    0.0811  -3.025 0.00249      0.782  0.667   0.917
-
-Thresholds (Cutpoints):
-Bottom|Middle     -5.1817    0.9858  -5.256 0.00000
-Middle|Top        -1.5078    0.9550  -1.579 0.11437
-
-Null Deviance: 982.80 | Residual Deviance: 904.19 | AIC: 920.19 | McFadden R2: 0.0800</code></pre>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="odds_ratios_ordinal.png" class="img-fluid figure-img"></p>
-<figcaption>Odds ratios and 95% confidence intervals for higher manager performance</figcaption>
+<p><img src="img6.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Simpler model</figcaption>
 </figure>
 </div>
-<section id="reading-every-column-in-easy-english" class="level2">
-<h2 class="anchored" data-anchor-id="reading-every-column-in-easy-english">5.1 Reading Every Column in Easy English</h2>
+<section id="reading-every-column-in-the-output" class="level2">
+<h2 class="anchored" data-anchor-id="reading-every-column-in-the-output">5.1 Reading Every Column in the output</h2>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -507,20 +468,20 @@ Null Deviance: 982.80 | Residual Deviance: 904.19 | AIC: 920.19 | McFadden R2: 0
 </tbody>
 </table>
 </section>
-<section id="plain-english-interpretation-of-each-business-driver" class="level2">
-<h2 class="anchored" data-anchor-id="plain-english-interpretation-of-each-business-driver">5.2 Plain-English Interpretation of Each Business Driver</h2>
+<section id="interpretation-of-each-business-driver" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation-of-each-business-driver">5.2 Interpretation of Each Business Driver</h2>
 <ol type="1">
-<li><p><strong><code>high_hours_flagY</code> (<code>OR = 1.732</code>, <code>95% CI: 1.192 – 2.518</code>, <code>p = 0.004</code>):</strong><br>
+<li><p><strong><code>high_hours_flagY</code> (<code>OR = 1.732</code>, <code>95% CI: 1.192 – 2.518</code>, <code>p = 0.004</code>)</strong><br>
 Holding tenure, test score, team size, hiring source, and transfers constant, managers who consistently work high hours have <strong>73.2% higher odds</strong> (<code>1.732 - 1</code>) of landing in a higher performance tier than normal-hours managers.</p></li>
-<li><p><strong><code>group_size</code> (<code>OR = 1.108</code>, <code>95% CI: 1.040 – 1.181</code>, <code>p = 0.002</code>):</strong><br>
+<li><p><strong><code>group_size</code> (<code>OR = 1.108</code>, <code>95% CI: 1.040 – 1.181</code>, <code>p = 0.002</code>)</strong><br>
 Each additional direct report increases the odds of earning a higher performance rating by <strong>10.8%</strong>. (Either stronger managers are trusted with larger teams, or managing larger teams correlates with higher output.)</p></li>
-<li><p><strong><code>test_score</code> (<code>OR = 1.0035</code>, <code>95% CI: 1.001 – 1.006</code>, <code>p = 0.003</code>):</strong><br>
+<li><p><strong><code>test_score</code> (<code>OR = 1.0035</code>, <code>95% CI: 1.001 – 1.006</code>, <code>p = 0.003</code>)</strong><br>
 Because <code>test_score</code> goes from <code>0</code> to <code>500</code>, <code>OR = 1.0035</code> is the effect of just <strong>1 single test point</strong> (<code>+0.35%</code> odds). Over a realistic <strong>50-point jump</strong>, the odds multiply by <span class="math inline">\(1.0035^{50} \approx 1.19\)</span>—about <strong>19% higher odds</strong> of reaching a higher performance tier!</p></li>
 <li><p><strong><code>transfers</code> (<code>OR = 0.782</code>, <code>95% CI: 0.667 – 0.917</code>, <code>p = 0.002</code>):</strong><br>
 Each additional internal transfer reduces the odds of being in a higher performance tier by <strong>21.8%</strong> (<code>1 - 0.782 = 0.218</code>). Frequent team changes may disrupt momentum or reflect struggle in prior teams.</p></li>
-<li><p><strong><code>yrs_employed</code> (<code>OR = 0.285</code>, <code>95% CI: 0.192 – 0.423</code>, <code>p &lt; 0.0001</code>):</strong><br>
+<li><p><strong><code>yrs_employed</code> (<code>OR = 0.285</code>, <code>95% CI: 0.192 – 0.423</code>, <code>p &lt; 0.0001</code>)</strong><br>
 Controlling for other variables, each extra year in the company lowers the odds of being in a higher manager tier by <strong>71.5%</strong> (<code>1 - 0.285 = 0.715</code>). In sales organizations, this often happens because top performers get promoted out of the manager band quickly, while managers who stay longer in the same band skew lower!</p></li>
-<li><p><strong><code>manager_hireY</code> (<code>OR = 0.208</code>, <code>95% CI: 0.081 – 0.534</code>, <code>p = 0.001</code>):</strong><br>
+<li><p><strong><code>manager_hireY</code> (<code>OR = 0.208</code>, <code>95% CI: 0.081 – 0.534</code>, <code>p = 0.001</code>)</strong><br>
 Managers hired directly from outside (<code>Y</code>) have <strong>79.2% lower odds</strong> (<code>1 - 0.208 = 0.792</code>) of achieving a higher performance tier compared to managers promoted internally (<code>N</code>), holding test scores and tenure constant. <em>(Note: Even though external hires had only 29 observations—giving a wider CI of <code>0.081–0.534</code>—the entire interval stays well below <code>1.0</code>.)</em></p></li>
 </ol>
 </section>
@@ -529,17 +490,7 @@ Managers hired directly from outside (<code>Y</code>) have <strong>79.2% lower o
 <ul>
 <li><strong>McFadden’s Pseudo-<span class="math inline">\(R^2 = 0.080\)</span> (<code>8.0%</code>):</strong><br>
 Even though all 6 predictors are statistically significant (<span class="math inline">\(p &lt; 0.005\)</span>), they explain only <code>8.0%</code> of the deviance in ratings (<code>982.80</code> <span class="math inline">\(\to\)</span> <code>904.19</code>). In HR analytics, that is completely realistic: real human performance depends heavily on coaching, local market luck, and leadership traits not recorded in HR spreadsheets!</li>
-<li><strong>Does the Proportional Odds (“Equal Slopes”) Assumption Make Sense?</strong><br>
-We can informally check by comparing Odds Ratios across the two separate hurdles (<code>Bottom</code> vs.&nbsp;<code>Middle/Top</code>, and <code>Bottom/Middle</code> vs.&nbsp;<code>Top</code>):</li>
 </ul>
-<pre class="text"><code>                 Ordinal_OR Cut1 (Mid/Top vs Bot) Cut2 (Top vs Bot/Mid)
-yrs_employed          0.285                 0.310                 0.294
-manager_hireY         0.208                 0.187                 0.374
-test_score            1.003                 1.004                 1.004
-group_size            1.108                 1.103                 1.132
-high_hours_flagY      1.732                 1.394                 2.429
-transfers             0.782                 0.799                 0.713</code></pre>
-<p>Notice how consistent the directions and magnitudes are across both hurdles (<code>yrs_employed</code>: <code>0.31</code> vs.&nbsp;<code>0.29</code>; <code>test_score</code>: <code>1.004</code> vs.&nbsp;<code>1.004</code>; <code>group_size</code>: <code>1.10</code> vs.&nbsp;<code>1.13</code>; <code>transfers</code>: <code>0.80</code> vs.&nbsp;<code>0.71</code>). That confirms our proportional odds model summarizes the data well.</p>
 <hr>
 </section>
 </section>
