@@ -185,16 +185,12 @@ window.Quarto = {
   <li><a href="#variable-inspection-exploratory-data-analysis" id="toc-variable-inspection-exploratory-data-analysis" class="nav-link" data-scroll-target="#variable-inspection-exploratory-data-analysis">3. Variable Inspection &amp; Exploratory Data Analysis</a>
   <ul class="collapse">
   <li><a href="#structure-sample-rows-and-missing-value-check" id="toc-structure-sample-rows-and-missing-value-check" class="nav-link" data-scroll-target="#structure-sample-rows-and-missing-value-check">3.1 Structure, Sample Rows, and Missing-Value Check</a></li>
-  <li><a href="#summary-statistics-of-all-variables" id="toc-summary-statistics-of-all-variables" class="nav-link" data-scroll-target="#summary-statistics-of-all-variables">3.2 Summary Statistics of All Variables</a></li>
-  <li><a href="#how-predictors-differ-across-plan-a-plan-b-and-plan-c" id="toc-how-predictors-differ-across-plan-a-plan-b-and-plan-c" class="nav-link" data-scroll-target="#how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.3 How Predictors Differ Across Plan A, Plan B, and Plan C</a></li>
+  <li><a href="#how-predictors-differ-across-plan-a-plan-b-and-plan-c" id="toc-how-predictors-differ-across-plan-a-plan-b-and-plan-c" class="nav-link" data-scroll-target="#how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.2 How Predictors Differ Across Plan A, Plan B, and Plan C</a></li>
   <li><a href="#key-insights-before-running-the-model" id="toc-key-insights-before-running-the-model" class="nav-link" data-scroll-target="#key-insights-before-running-the-model">Key Insights Before Running the Model</a></li>
   </ul></li>
   <li><a href="#model-fit-overall-predictor-tests" id="toc-model-fit-overall-predictor-tests" class="nav-link" data-scroll-target="#model-fit-overall-predictor-tests">4. Model Fit &amp; Overall Predictor Tests</a>
   <ul class="collapse">
-  <li><a href="#overall-model-fit-statistics" id="toc-overall-model-fit-statistics" class="nav-link" data-scroll-target="#overall-model-fit-statistics">4.1 Overall Model Fit Statistics</a>
-  <ul class="collapse">
-  <li><a href="#how-to-read-these-model-fit-numbers" id="toc-how-to-read-these-model-fit-numbers" class="nav-link" data-scroll-target="#how-to-read-these-model-fit-numbers">How to Read These Model Fit Numbers</a></li>
-  </ul></li>
+  <li><a href="#how-to-read-the-model-fit-numbers" id="toc-how-to-read-the-model-fit-numbers" class="nav-link" data-scroll-target="#how-to-read-the-model-fit-numbers">How to Read the Model Fit Numbers</a></li>
   <li><a href="#omnibus-likelihood-ratio-tests-which-variables-matter-overall" id="toc-omnibus-likelihood-ratio-tests-which-variables-matter-overall" class="nav-link" data-scroll-target="#omnibus-likelihood-ratio-tests-which-variables-matter-overall">4.2 Omnibus Likelihood Ratio Tests (Which Variables Matter Overall?)</a>
   <ul class="collapse">
   <li><a href="#interpreting-the-omnibus-table-in-easy-english" id="toc-interpreting-the-omnibus-table-in-easy-english" class="nav-link" data-scroll-target="#interpreting-the-omnibus-table-in-easy-english">Interpreting the Omnibus Table in Easy English</a></li>
@@ -202,24 +198,13 @@ window.Quarto = {
   </ul></li>
   <li><a href="#detailed-interpretation-of-model-coefficients-p-values-odds-ratios" id="toc-detailed-interpretation-of-model-coefficients-p-values-odds-ratios" class="nav-link" data-scroll-target="#detailed-interpretation-of-model-coefficients-p-values-odds-ratios">5. Detailed Interpretation of Model Coefficients, <span class="math inline">\(p\)</span>-Values &amp; Odds Ratios</a>
   <ul class="collapse">
-  <li><a href="#raw-coefficients-log-odds-standard-errors-and-p-values" id="toc-raw-coefficients-log-odds-standard-errors-and-p-values" class="nav-link" data-scroll-target="#raw-coefficients-log-odds-standard-errors-and-p-values">5.1 Raw Coefficients (Log-Odds), Standard Errors, and <span class="math inline">\(p\)</span>-Values</a>
-  <ul class="collapse">
-  <li><a href="#how-to-read-this-output-structure" id="toc-how-to-read-this-output-structure" class="nav-link" data-scroll-target="#how-to-read-this-output-structure">How to Read This Output Structure</a></li>
-  </ul></li>
+  <li><a href="#raw-coefficients-log-odds-standard-errors-and-p-values" id="toc-raw-coefficients-log-odds-standard-errors-and-p-values" class="nav-link" data-scroll-target="#raw-coefficients-log-odds-standard-errors-and-p-values">5.1 Raw Coefficients (Log-Odds), Standard Errors, and <span class="math inline">\(p\)</span>-Values</a></li>
   <li><a href="#converting-to-odds-ratios-what-business-leaders-actually-use" id="toc-converting-to-odds-ratios-what-business-leaders-actually-use" class="nav-link" data-scroll-target="#converting-to-odds-ratios-what-business-leaders-actually-use">5.2 Converting to Odds Ratios (What Business Leaders Actually Use)</a>
   <ul class="collapse">
-  <li><a href="#plain-english-interpretation-of-every-odds-ratio" id="toc-plain-english-interpretation-of-every-odds-ratio" class="nav-link" data-scroll-target="#plain-english-interpretation-of-every-odds-ratio">Plain-English Interpretation of Every Odds Ratio</a></li>
+  <li><a href="#interpretation-of-every-odds-ratio" id="toc-interpretation-of-every-odds-ratio" class="nav-link" data-scroll-target="#interpretation-of-every-odds-ratio">Interpretation of Every Odds Ratio</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#predicted-probabilities-turning-odds-into-business-decisions" id="toc-predicted-probabilities-turning-odds-into-business-decisions" class="nav-link" data-scroll-target="#predicted-probabilities-turning-odds-into-business-decisions">6. Predicted Probabilities: Turning Odds Into Business Decisions</a>
-  <ul class="collapse">
-  <li><a href="#how-hr-can-use-these-predictions" id="toc-how-hr-can-use-these-predictions" class="nav-link" data-scroll-target="#how-hr-can-use-these-predictions">How HR Can Use These Predictions</a></li>
-  </ul></li>
-  <li><a href="#evaluating-model-accuracy-the-33-confusion-matrix" id="toc-evaluating-model-accuracy-the-33-confusion-matrix" class="nav-link" data-scroll-target="#evaluating-model-accuracy-the-33-confusion-matrix">7. Evaluating Model Accuracy: The 3×3 Confusion Matrix</a>
-  <ul class="collapse">
-  <li><a href="#interpreting-the-confusion-matrix" id="toc-interpreting-the-confusion-matrix" class="nav-link" data-scroll-target="#interpreting-the-confusion-matrix">Interpreting the Confusion Matrix</a></li>
-  </ul></li>
-  <li><a href="#quick-reference-binary-vs.-multinomial-logistic-regression" id="toc-quick-reference-binary-vs.-multinomial-logistic-regression" class="nav-link" data-scroll-target="#quick-reference-binary-vs.-multinomial-logistic-regression">8. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</a></li>
+  <li><a href="#quick-reference-binary-vs.-multinomial-logistic-regression" id="toc-quick-reference-binary-vs.-multinomial-logistic-regression" class="nav-link" data-scroll-target="#quick-reference-binary-vs.-multinomial-logistic-regression">6. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</a></li>
   <li><a href="#practice-datasets" id="toc-practice-datasets" class="nav-link" data-scroll-target="#practice-datasets">Practice datasets</a></li>
   </ul>
 </nav>
@@ -240,7 +225,7 @@ window.Quarto = {
 <li>Which <strong>checkout method</strong> does a shopper use: <strong>Credit Card</strong>, <strong>PayPal</strong>, or <strong>Buy Now, Pay Later</strong>?</li>
 </ul>
 <p>When the outcome has <strong>3 or more nominal (unordered) categories</strong>, we use <strong>Multinomial Logistic Regression</strong> (also called <em>Nominal Logistic Regression</em>).</p>
-<p>In this tutorial, you will learn the plain-English intuition behind multinomial logistic regression (without heavy math), inspect a real business dataset (<strong>Employee Health Insurance Plan Choice</strong>), and read every part of the statistical output step by step.</p>
+<p>In this tutorial, you will learn the intuition behind multinomial logistic regression, inspect a real business dataset (<strong>Employee Health Insurance Plan Choice</strong>), and read every part of the statistical output step by step.</p>
 <hr>
 <section id="how-does-multinomial-logistic-regression-work" class="level1">
 <h1>1. How Does Multinomial Logistic Regression Work?</h1>
@@ -259,7 +244,7 @@ Since there are <span class="math inline">\(K = 3\)</span> plans, the model esti
 For any employee, the model outputs three probabilities—for example, <code>15.5%</code> for Plan A, <code>71.7%</code> for Plan B, and <code>12.8%</code> for Plan C—that always add up to <strong>100%</strong>.</li>
 </ol>
 <blockquote class="blockquote">
-<p><strong>Key Rule to Remember:</strong><br>
+<p><strong>Key Rule to Remember</strong><br>
 Every coefficient and Odds Ratio in a multinomial model compares <strong>one target category against the reference category</strong> (e.g., <em>Plan B vs.&nbsp;Plan A</em>), never in isolation!</p>
 </blockquote>
 <hr>
@@ -322,7 +307,7 @@ Every coefficient and Odds Ratio in a multinomial model compares <strong>one tar
 </tr>
 </tbody>
 </table>
-<p><strong>Business Question:</strong> <em>What drives employees to choose Plan A, Plan B, or Plan C—and can HR predict which plan a new hire is most likely to prefer?</em></p>
+<p><strong>Research Question:</strong> <em>What drives employees to choose Plan A, Plan B, or Plan C—and can HR predict which plan a new hire is most likely to prefer?</em></p>
 <hr>
 </section>
 <section id="variable-inspection-exploratory-data-analysis" class="level1">
@@ -330,63 +315,41 @@ Every coefficient and Odds Ratio in a multinomial model compares <strong>one tar
 <p>Before building any regression model, a good analyst always <strong>inspects every variable</strong> for data types, missing values, category sizes, and obvious patterns.</p>
 <section id="structure-sample-rows-and-missing-value-check" class="level3">
 <h3 class="anchored" data-anchor-id="structure-sample-rows-and-missing-value-check">3.1 Structure, Sample Rows, and Missing-Value Check</h3>
-<pre class="text"><code>Dimensions: 1,453 rows x 6 columns
-
-First 10 observations:
-   product age household position_level gender absent
-1        C  57         2              2   Male     10
-2        A  21         7              2   Male      7
-3        C  66         7              2   Male      1
-4        A  36         4              2 Female      6
-5        A  23         0              2   Male     11
-6        A  31         5              1   Male     14
-7        A  37         3              3   Male     12
-8        B  37         0              3 Female     25
-9        C  55         3              3 Female      3
-10       B  66         2              4 Female     18
-
-Missing values per column:
-       product            age      household position_level         gender         absent 
-             0              0              0              0              0              0 </code></pre>
-<p><strong>Inspection Takeaway:</strong> All <code>1,453</code> records are complete—there are <strong>zero missing values</strong> in any column, so we do not need to drop rows or impute missing data.</p>
-</section>
-<section id="summary-statistics-of-all-variables" class="level3">
-<h3 class="anchored" data-anchor-id="summary-statistics-of-all-variables">3.2 Summary Statistics of All Variables</h3>
-<pre class="text"><code> product      age          household     position_level        gender   
- A:495   Min.   :21.00   Min.   :0.000   Min.   :1.0    Female    :889  
- B:459   1st Qu.:30.00   1st Qu.:2.000   1st Qu.:2.0    Male      :559  
- C:499   Median :37.00   Median :3.000   Median :3.0    Non-binary:  5  
-         Mean   :40.92   Mean   :3.257   Mean   :2.9                    
-         3rd Qu.:53.00   3rd Qu.:5.000   3rd Qu.:4.0                    
-         Max.   :67.00   Max.   :7.000   Max.   :5.0                    
-     absent     
- Min.   : 0.00  
- 1st Qu.: 8.00  
- Median :15.00  
- Mean   :14.47  
- 3rd Qu.:21.00  
- Max.   :31.00  </code></pre>
-<p><strong>What to Watch Out For in This Inspection:</strong> 1. <strong>Balanced Outcome (<code>product</code>):</strong> Plan A (<code>495</code>, <code>34.1%</code>), Plan B (<code>459</code>, <code>31.6%</code>), and Plan C (<code>499</code>, <code>34.3%</code>) are almost evenly split. No single category dominates, which is ideal for modeling. 2. <strong>Tiny Category Alert (<code>gender</code>):</strong> While there are <code>889</code> Female (<code>61.2%</code>) and <code>559</code> Male (<code>38.5%</code>) employees, there are <strong>only <code>5</code> Non-binary employees (<code>0.3%</code>)</strong>. Whenever a category has only a handful of observations, regression estimates for that specific category will be very uncertain (huge standard errors and non-significant <span class="math inline">\(p\)</span>-values). Spot-checking this early prevents misreading the regression output later! 3. <strong>Predictor Ranges:</strong> Employee <code>age</code> spans <code>21</code> to <code>67</code> (average <code>40.9</code>), <code>household</code> ranges from <code>0</code> to <code>7</code> (average <code>3.3</code>), <code>position_level</code> spans <code>1</code> to <code>5</code> (average <code>2.9</code>), and <code>absent</code> ranges from <code>0</code> to <code>31</code> days (average <code>14.5</code>).</p>
+<p>All <code>1,453</code> records are complete—there are <strong>zero missing values</strong> in any column, so we do not need to drop rows or impute missing data.</p>
+<p>All the variables except <code>gender</code> and <code>product</code> should be set to <code>Continuous</code> in Jamovi.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img1.png" class="img-fluid figure-img" width="400"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img2.png" class="img-fluid figure-img" width="550"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
+<p><strong>What to Watch Out For in This Inspection</strong></p>
+<ol type="1">
+<li><p><strong>Balanced Outcome (<code>product</code>):</strong> Plan A (<code>495</code>, <code>34.1%</code>), Plan B (<code>459</code>, <code>31.6%</code>), and Plan C (<code>499</code>, <code>34.3%</code>) are almost evenly split. No single category dominates, which is ideal for modeling.</p></li>
+<li><p><strong>Tiny Category Alert (<code>gender</code>):</strong> While there are <code>889</code> Female (<code>61.2%</code>) and <code>559</code> Male (<code>38.5%</code>) employees, there are <strong>only <code>5</code> Non-binary employees (<code>0.3%</code>)</strong>. Whenever a category has only a handful of observations, regression estimates for that specific category will be very uncertain (huge standard errors and non-significant <span class="math inline">\(p\)</span>-values). Spot-checking this early prevents misreading the regression output later!</p></li>
+<li><p><strong>Predictor Ranges:</strong> Employee <code>age</code> spans <code>21</code> to <code>67</code> (average <code>40.9</code>), <code>household</code> ranges from <code>0</code> to <code>7</code> (average <code>3.3</code>), <code>position_level</code> spans <code>1</code> to <code>5</code> (average <code>2.9</code>), and <code>absent</code> ranges from <code>0</code> to <code>31</code> days (average <code>14.5</code>).</p></li>
+</ol>
 </section>
 <section id="how-predictors-differ-across-plan-a-plan-b-and-plan-c" class="level3">
-<h3 class="anchored" data-anchor-id="how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.3 How Predictors Differ Across Plan A, Plan B, and Plan C</h3>
-<pre class="text"><code>Plan Choice (%) by Gender:
-                A    B    C
-  Female     27.4 45.4 27.1
-  Male       44.5  9.5 46.0
-  Non-binary 40.0 40.0 20.0
-
-Average Values by Chosen Plan:
-  product   age household position_level absent
-1       A 28.91      3.64           2.90  14.45
-2       B 44.86      1.46           2.84  14.39
-3       C 49.20      4.53           2.96  14.55
-
-Median Values by Chosen Plan:
-  product age household position_level absent
-1       A  29         4              3     15
-2       B  45         1              3     15
-3       C  50         5              3     15</code></pre>
+<h3 class="anchored" data-anchor-id="how-predictors-differ-across-plan-a-plan-b-and-plan-c">3.2 How Predictors Differ Across Plan A, Plan B, and Plan C</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img3.png" class="img-fluid figure-img" width="550"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img4.png" class="img-fluid figure-img" width="550"></p>
+<figcaption>Descriptive statistics</figcaption>
+</figure>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="eda_insurance.png" class="img-fluid figure-img"></p>
@@ -408,45 +371,34 @@ Median Values by Chosen Plan:
 <section id="model-fit-overall-predictor-tests" class="level1">
 <h1>4. Model Fit &amp; Overall Predictor Tests</h1>
 <p>We fit a multinomial logistic regression predicting <code>product</code> (<code>A</code>, <code>B</code>, <code>C</code>, with <strong><code>Plan A</code></strong> as the reference category) using all five predictors: <code>age</code>, <code>gender</code>, <code>household</code>, <code>position_level</code>, and <code>absent</code>.</p>
-<section id="overall-model-fit-statistics" class="level2">
-<h2 class="anchored" data-anchor-id="overall-model-fit-statistics">4.1 Overall Model Fit Statistics</h2>
-<pre class="text"><code>Null Deviance     : 3190.55
-Residual Deviance : 1489.36
-AIC               : 1517.36
-McFadden's R2     : 0.5332</code></pre>
-<section id="how-to-read-these-model-fit-numbers" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-read-these-model-fit-numbers">How to Read These Model Fit Numbers</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="model_out.png" class="img-fluid figure-img" width="600"></p>
+<figcaption>Model output</figcaption>
+</figure>
+</div>
+<section id="how-to-read-the-model-fit-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-read-the-model-fit-numbers">How to Read the Model Fit Numbers</h3>
 <ul>
-<li><strong>Null Deviance (<code>3190.55</code>) vs.&nbsp;Residual Deviance (<code>1489.36</code>):</strong><br>
-Think of <em>Deviance</em> as “how much unexplained confusion” exists in the data. With no predictors (<code>Null Deviance</code>), total error is <code>3190.55</code>. After adding our five employee predictors (<code>Residual Deviance</code>), error plunges to <code>1489.36</code>—a massive drop of over <code>1,701</code> points!</li>
+<li><strong>Null Deviance (<code>1489.39 + 1701.18 = 3190.57</code>) vs.&nbsp;(Residual Deviance) (<code>1489.36</code>):</strong><br>
+Think of <em>Deviance</em> as “how much unexplained confusion” exists in the data. With no predictors (<code>Null Deviance</code>), total error is <code>3190.57</code>. After adding our five employee predictors (<code>Residual Deviance</code>), error plunges to <code>1489.36</code>—a massive drop of over <code>1,701</code> points!</li>
 <li><strong>McFadden’s Pseudo-<span class="math inline">\(R^2\)</span> (<code>0.5332</code>):</strong><br>
-Computed as <span class="math inline">\(1 - \frac{1489.36}{3190.55} = 0.5332\)</span>. In logistic regression, a McFadden’s <span class="math inline">\(R^2\)</span> between <code>0.20</code> and <code>0.40</code> is already considered a very strong fit—so <strong><code>0.533</code> (53.3% reduction in deviance)</strong> means these employee demographics explain plan choices remarkably well!</li>
+Computed as <span class="math inline">\(1 - \frac{1489.36}{3190.55} = 0.53\)</span>. In logistic regression, a McFadden’s <span class="math inline">\(R^2\)</span> between <code>0.20</code> and <code>0.40</code> is already considered a very strong fit—so <strong><code>0.53</code> (53.0% reduction in deviance)</strong> means these employee demographics explain plan choices remarkably well!</li>
 <li><strong>AIC (<code>1517.36</code>):</strong><br>
 Used to compare different versions of a model (e.g., with or without a questionable variable). <strong>Lower AIC is better.</strong></li>
 </ul>
 </section>
-</section>
 <section id="omnibus-likelihood-ratio-tests-which-variables-matter-overall" class="level2">
 <h2 class="anchored" data-anchor-id="omnibus-likelihood-ratio-tests-which-variables-matter-overall">4.2 Omnibus Likelihood Ratio Tests (Which Variables Matter Overall?)</h2>
 <p>Before diving into individual comparisons (<code>B vs. A</code> and <code>C vs. A</code>), statistical software like <strong>jamovi</strong> or <strong>R</strong> provides an <strong>Omnibus Likelihood Ratio Test</strong> checking whether each variable significantly improves predictions across <em>all</em> three plans overall:</p>
-<pre class="text"><code>Omnibus Likelihood Ratio Tests (Dropping Each Predictor One at a Time):
-
-       Predictor  ChiSq df p_value AIC_without
-1            age 934.35  2 0.00000     2447.72
-2         gender 179.38  4 0.00000     1688.75
-3      household 596.61  2 0.00000     2109.98
-4 position_level  22.74  2 0.00001     1536.11
-5         absent   0.88  2 0.64404     1514.25
-
-Full model AIC: 1517.36 | Model without absent AIC: 1514.25</code></pre>
 <section id="interpreting-the-omnibus-table-in-easy-english" class="level3">
 <h3 class="anchored" data-anchor-id="interpreting-the-omnibus-table-in-easy-english">Interpreting the Omnibus Table in Easy English</h3>
 <ul>
-<li><strong><code>age</code> (<code>ChiSq = 934.35</code>, <code>p &lt; 0.0001</code>):</strong> By far the #1 most important driver of plan choice. Removing <code>age</code> would cause AIC to skyrocket from <code>1517.36</code> to <code>2447.72</code>.</li>
+<li><strong><code>age</code> (<code>ChiSq = 934.35</code>, <code>p &lt; 0.0001</code>):</strong> By far the #1 most important driver of plan choice.</li>
 <li><strong><code>household</code> (<code>ChiSq = 596.61</code>, <code>p &lt; 0.0001</code>):</strong> The #2 strongest driver.</li>
 <li><strong><code>gender</code> (<code>ChiSq = 179.38</code>, <code>p &lt; 0.0001</code>):</strong> The #3 strongest driver (<code>df = 4</code> because <code>gender</code> has 3 categories <span class="math inline">\(\times\)</span> 2 outcome equations).</li>
 <li><strong><code>position_level</code> (<code>ChiSq = 22.74</code>, <code>p = 0.00001</code>):</strong> Statistically significant (<span class="math inline">\(p &lt; 0.05\)</span>), though its impact is noticeably smaller than age, household size, or gender.</li>
-<li><strong><code>absent</code> (<code>ChiSq = 0.88</code>, <code>p = 0.644</code>):</strong> <strong>Not statistically significant</strong> (<span class="math inline">\(p &gt; 0.05\)</span>). Confirming what we saw during variable inspection, absence days do not help explain which insurance plan an employee picks. Notice that removing <code>absent</code> actually <strong>improves (lowers) AIC</strong> from <code>1517.36</code> to <code>1514.25</code>!</li>
+<li><strong><code>absent</code> (<code>ChiSq = 0.88</code>, <code>p = 0.644</code>):</strong> <strong>Not statistically significant</strong> (<span class="math inline">\(p &gt; 0.05\)</span>). Confirming what we saw during variable inspection, absence days do not help explain which insurance plan an employee picks.</li>
 </ul>
 <hr>
 </section>
@@ -457,27 +409,6 @@ Full model AIC: 1517.36 | Model without absent AIC: 1514.25</code></pre>
 <p>Now let’s examine the two equations inside the model (<code>Plan B vs. Plan A</code> and <code>Plan C vs. Plan A</code>). Remember that for <code>gender</code>, <strong>Female</strong> is the hidden reference group.</p>
 <section id="raw-coefficients-log-odds-standard-errors-and-p-values" class="level2">
 <h2 class="anchored" data-anchor-id="raw-coefficients-log-odds-standard-errors-and-p-values">5.1 Raw Coefficients (Log-Odds), Standard Errors, and <span class="math inline">\(p\)</span>-Values</h2>
-<pre class="text"><code>Coefficients (Log-Odds relative to Plan A):
-  (Intercept)     age genderMale genderNon-binary household position_level  absent
-B    -4.60005 0.24363   -2.38252          0.25274  -0.96768       -0.41528 0.01167
-C   -10.22487 0.26978    0.09673         -1.27019   0.20436       -0.21356 0.00326
-
-Std. Errors:
-  (Intercept)     age genderMale genderNon-binary household position_level  absent
-B     0.51050 0.01543    0.23242          1.22620   0.06943        0.08917 0.01298
-C     0.61971 0.01567    0.19542          2.03613   0.04960        0.08226 0.01242
-
-z-values:
-  (Intercept)    age genderMale genderNon-binary household position_level absent
-B      -9.011 15.789    -10.251            0.206   -13.937         -4.657  0.899
-C     -16.499 17.218      0.495           -0.624     4.120         -2.596  0.262
-
-p-values:
-  (Intercept) age genderMale genderNon-binary household position_level  absent
-B           0   0    0.00000          0.83670   0.00000        0.00000 0.36867
-C           0   0    0.62063          0.53274   0.00004        0.00943 0.79301</code></pre>
-<section id="how-to-read-this-output-structure" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-read-this-output-structure">How to Read This Output Structure</h3>
 <ul>
 <li><strong>Two Rows = Two Equations:</strong><br>
 Row <code>B</code> predicts the log-odds of choosing <strong>Plan B instead of Plan A</strong>.<br>
@@ -494,31 +425,11 @@ Notice <code>genderMale</code> is highly significant for <strong>Plan B vs.&nbsp
 </ul>
 <hr>
 </section>
-</section>
 <section id="converting-to-odds-ratios-what-business-leaders-actually-use" class="level2">
 <h2 class="anchored" data-anchor-id="converting-to-odds-ratios-what-business-leaders-actually-use">5.2 Converting to Odds Ratios (What Business Leaders Actually Use)</h2>
 <p>Raw log-odds like <code>-2.3825</code> or <code>+0.2436</code> are hard to explain in a meeting. Exponentiating each coefficient (<span class="math inline">\(\exp(\beta)\)</span>) gives the <strong>Odds Ratio (Relative Risk Ratio)</strong> along with its <strong>95% Confidence Interval</strong>:</p>
-<pre class="text"><code>Odds Ratios (relative to Plan A):
-  (Intercept)     age genderMale genderNon-binary household position_level  absent
-B     0.01005 1.27588    0.09232          1.28755   0.37996        0.66016 1.01174
-C     0.00004 1.30967    1.10156          0.28078   1.22673        0.80771 1.00326
-
-95% Confidence Intervals for Odds Ratios:
-  Predictor             Plan B vs. Plan A (95% CI)     Plan C vs. Plan A (95% CI)
-  age                   1.276 (1.238 - 1.315)          1.310 (1.270 - 1.351)
-  genderMale            0.092 (0.059 - 0.146)          1.102 (0.751 - 1.616)
-  genderNon-binary      1.288 (0.116 - 14.24)          0.281 (0.005 - 15.19)
-  household             0.380 (0.332 - 0.435)          1.227 (1.113 - 1.352)
-  position_level        0.660 (0.554 - 0.786)          0.808 (0.687 - 0.949)
-  absent                1.012 (0.986 - 1.038)          1.003 (0.979 - 1.028)</code></pre>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="odds_ratios_multinom.png" class="img-fluid figure-img"></p>
-<figcaption>Odds ratios and 95% confidence intervals for Plan B and Plan C relative to Plan A</figcaption>
-</figure>
-</div>
-<section id="plain-english-interpretation-of-every-odds-ratio" class="level3">
-<h3 class="anchored" data-anchor-id="plain-english-interpretation-of-every-odds-ratio">Plain-English Interpretation of Every Odds Ratio</h3>
+<section id="interpretation-of-every-odds-ratio" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-every-odds-ratio">Interpretation of Every Odds Ratio</h3>
 <p>Remember the benchmark <strong><code>OR = 1.0</code></strong>: - <strong><code>OR &gt; 1</code></strong> means <strong>higher odds</strong> of choosing that plan over Plan A. - <strong><code>OR &lt; 1</code></strong> means <strong>lower odds</strong> of choosing that plan over Plan A (percentage drop <span class="math inline">\(= (1 - \text{OR}) \times 100\%\)</span>). - If the <strong>95% Confidence Interval includes <code>1.0</code></strong> (shown in gray on the chart), the predictor is <strong>not statistically significant</strong> for that comparison.</p>
 <p>Let’s read each variable in simple business language:</p>
 <ol type="1">
@@ -544,63 +455,8 @@ Both Odds Ratios sit right on <code>1.0</code> and both 95% confidence intervals
 </section>
 </section>
 </section>
-<section id="predicted-probabilities-turning-odds-into-business-decisions" class="level1">
-<h1>6. Predicted Probabilities: Turning Odds Into Business Decisions</h1>
-<p>For HR and benefits managers, <strong>predicted probabilities</strong> are much easier to act on than Odds Ratios. Look at what the model predicts for four realistic employee profiles, and how choice shifts across age for small vs.&nbsp;large households:</p>
-<pre class="text"><code>                                        Profile Prob_A Prob_B Prob_C
-1   Young Single Female (Age 24, HH 1, Level 1)  0.513  0.475  0.012
-2     Mid-Career Female (Age 38, HH 2, Level 3)  0.155  0.717  0.128
-3 Senior Male w/ Family (Age 48, HH 4, Level 4)  0.056  0.026  0.918
-4     Young Male Single (Age 26, HH 1, Level 2)  0.887  0.081  0.032</code></pre>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="predicted_probs_age.png" class="img-fluid figure-img"></p>
-<figcaption>Predicted insurance plan probabilities across age for household size 1 vs household size 5</figcaption>
-</figure>
-</div>
-<section id="how-hr-can-use-these-predictions" class="level3">
-<h3 class="anchored" data-anchor-id="how-hr-can-use-these-predictions">How HR Can Use These Predictions</h3>
-<ul>
-<li><strong>Notice every row adds to <code>1.000</code> (100%):</strong><br>
-For the <strong>Senior Male with a Family</strong> (<code>Age 48, Household 4, Level 4</code>), the model predicts <code>5.6%</code> Plan A + <code>2.6%</code> Plan B + <code>91.8%</code> Plan C = <code>100%</code>. HR can confidently recommend <strong>Plan C</strong> in onboarding materials for similar employees.</li>
-<li><strong>Look at the gender contrast among young singles:</strong><br>
-Compare Profile 1 (<strong>Young Single Female, Age 24</strong>: <code>51.3%</code> Plan A, <code>47.5%</code> Plan B) with Profile 4 (<strong>Young Male Single, Age 26</strong>: <code>88.7%</code> Plan A, only <code>8.1%</code> Plan B).</li>
-<li><strong>Look at the crossover curves in the chart:</strong>
-<ul>
-<li>When <strong>Household = 1</strong>, Plan A dominates in the 20s, and <strong>Plan B</strong> quickly takes over around age 30 and stays dominant through age 65.</li>
-<li>When <strong>Household = 5</strong>, Plan B barely registers at any age—instead, <strong>Plan C</strong> overtakes Plan A in the mid-to-late 30s and climbs past <strong>90%</strong>!</li>
-</ul></li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="evaluating-model-accuracy-the-33-confusion-matrix" class="level1">
-<h1>7. Evaluating Model Accuracy: The 3×3 Confusion Matrix</h1>
-<p>How often does our model correctly guess which plan each of the <code>1,453</code> employees actually picked? If we assign each employee to whichever plan has the <strong>highest predicted probability</strong>, we get a <strong>3×3 Confusion Matrix</strong>:</p>
-<pre class="text"><code>         Actual
-Predicted   A   B   C
-        A 405  70  66
-        B  60 349  64
-        C  30  40 369
-
-Overall Accuracy: 77.3 %</code></pre>
-<section id="interpreting-the-confusion-matrix" class="level3">
-<h3 class="anchored" data-anchor-id="interpreting-the-confusion-matrix">Interpreting the Confusion Matrix</h3>
-<ul>
-<li><strong>Diagonal cells (<code>405 + 349 + 369 = 1,123</code>):</strong> These are the employees whose actual plan choice was <strong>correctly predicted</strong> by the model:
-<ul>
-<li>Plan A recall: <code>405 / 495 = 81.8%</code> correctly classified</li>
-<li>Plan B recall: <code>349 / 459 = 76.0%</code> correctly classified</li>
-<li>Plan C recall: <code>369 / 499 = 73.9%</code> correctly classified</li>
-</ul></li>
-<li><strong>Overall Accuracy (<code>77.3%</code>):</strong><br>
-With 3 almost equal categories, random guessing (or always picking the largest group, Plan C) would only be right <strong><code>34.3%</code></strong> of the time. Our model achieves <strong><code>77.3%</code> accuracy</strong>—more than double the baseline guess!</li>
-</ul>
-<hr>
-</section>
-</section>
 <section id="quick-reference-binary-vs.-multinomial-logistic-regression" class="level1">
-<h1>8. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</h1>
+<h1>6. Quick Reference: Binary vs.&nbsp;Multinomial Logistic Regression</h1>
 <table class="table">
 <colgroup>
 <col style="width: 33%">
